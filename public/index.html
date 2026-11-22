@@ -1915,6 +1915,179 @@ Q({ id: 'cp-market-design-1', cp: 'market-design', week: 7, diff: 'Easy', cat: '
 Q({ id: 'cp-market-design-2', cp: 'market-design', week: 7, diff: 'Moderate', cat: 'Matching', type: 'mcq', stem: R`According to Roth, the NRMP survived for decades mainly because`, opts: ['It was legally mandatory', 'It produced stable matchings', 'It used prices', 'Hospitals proposed'], ans: 1, sol: R`<p>Unstable clearinghouses were bypassed by side deals.</p>`, why: ['Not the reason.', 'Correct.', 'No prices.', 'Not the reason.'] });
 Q({ id: 'cp-market-design-3', cp: 'market-design', week: 7, diff: 'Moderate', cat: 'Matching', type: 'short', stem: R`Describe how deferred acceptance changes when a college has 3 seats.`, sol: R`<p>Each round the college holds its top 3 applicants among those currently applying plus those held, and rejects the rest; rejected students apply to their next choice.</p>` });
 
+/* ===================== WEEK 8 — Information cascades & social choice ===================== */
+WEEKS.push({ n: 8, short: 'Cascades & voting', title: 'Information Cascades, Rational Herding & Social Choice', blurb: 'Why sensible people copy the crowd: the urn experiment, Bayes’ rule at every step, the cascade that starts at the third student, false and fragile cascades — then how groups decide: preferences, majority rule and Condorcet cycles, agenda setting, plurality and Borda (and their paradoxes), Arrow’s impossibility theorem and the Condorcet jury theorem.',
+  topics: [
+    { title: '8.1 Information cascades', cs: ['cascade'] },
+    { title: '8.2 Voting rules', cs: ['majority', 'positional'] },
+    { title: '8.3 Impossibility and information aggregation', cs: ['arrow', 'jury'] }] });
+
+/* Fractions + urn arithmetic (used by content and PYQ solutions). */
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const FR = (n, d) => { const g = gcd(n, d); return `${n / g}/${d / g}`; };
+/* urn: majority colour count k, minority m. seq: array of 'B'/'R'. Returns likelihoods under blue-majority / red-majority (fractions). */
+function urnSeq(k, m, seq) {
+  const N = k + m; let nb = 1, nr = 1, d = 1;
+  seq.forEach(c => { d *= N; nb *= c === 'B' ? k : m; nr *= c === 'R' ? k : m; });
+  return { pB: [nb, d], pR: [nr, d], tot: [nb + nr, 2 * d], postB: [nb, nb + nr], postR: [nr, nb + nr] };
+}
+const URN_SVG = (k, m) => { const ball = (x, y, c) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--${c === 'B' ? 'acc' : 'bad'})"/>`; const box = (x, lab, nb, nr) => { let s = `<rect x="${x}" y="20" width="130" height="70" rx="10" fill="none" stroke="var(--ink2)" stroke-width="1.5"/><text x="${x + 65}" y="108" font-size="12" text-anchor="middle">${lab}</text>`; const cols = [...Array(nb).fill('B'), ...Array(nr).fill('R')]; cols.forEach((c, i) => { s += ball(x + 20 + (i % 5) * 22, 40 + Math.floor(i / 5) * 24, c); }); return s; }; return `<div class="fig"><svg viewBox="0 0 330 120" width="330" role="img" aria-label="urns">${box(20, 'blue-majority (½)', k, m)}${box(180, 'red-majority (½)', m, k)}</svg></div>`; };
+
+/* ---------------- cascades ---------------- */
+C({ id: 'cascade', week: 8, title: 'Information cascades and rational herding', pri: 'High',
+  src: { notes: '✓ W8 §3.1, §4.1–4.3, §5.1–5.2', text: '✓ Easley & Kleinberg Ch. 16', lec: '✓ W8_L1–L4' }, prereq: ['bayes'],
+  misShort: 'Thinking the third student is irrational when she ignores her own red ball — she is doing correct Bayesian updating.',
+  intu: R`<p>You arrive in a new town and see two restaurants. One is packed, the other is empty.</p>
+<p>You had read a good review of the empty one. Still, you walk into the packed one.</p>
+<p>Are you being a sheep? Not necessarily. All those diners might know something you don’t.</p>
+<p>The classroom version: an urn is either <b>mostly blue</b> or <b>mostly red</b>. Students come up one at a time.</p>
+<p>Each draws a ball privately (her <b>signal</b>), puts it back, and announces aloud her guess about the urn.</p>
+<p>Student 1 draws blue → says “blue”. Her announcement reveals her ball.</p>
+<p>Student 2 draws blue → says “blue”. Also revealing.</p>
+<p>Student 3 draws <b>red</b>. She knows of two blue balls and holds one red. Two beats one: she says “blue”.</p>
+<p>And now the twist: her “blue” tells the room <b>nothing</b> — she would have said blue whatever she drew.</p>
+<p>So student 4 is in exactly student 3’s position, and says blue. And student 5. And everyone.</p>
+<p>That is an <b>information cascade</b>: rational people ignoring their own information, because the public history outweighs it.</p>
+<p><b>The surprise:</b> a whole class can lock into the wrong answer after just two unlucky draws.</p>`,
+  why: R`<ul><li>The single most reliable Quiz 2 block: 6–7 items (7–9 marks) in <b>every</b> paper.</li><li>Asked items: one-ball probability, posterior after one draw, “should the first student guess…”, sequence likelihood under each urn, total probability, posterior after the sequence.</li><li>Urn sizes change (3:1, 4:1, 4:2) — the method does not.</li></ul>`,
+  formal: R`<p>Two states: $U_B$ (blue-majority) and $U_R$ (red-majority), prior ½ each.</p>
+<p>Blue-majority urn has $k$ blue and $m$ red balls ($k>m$); the red-majority urn is the mirror image.</p>
+<p>Signal accuracy: $P(\text{blue}\mid U_B)=\frac{k}{k+m}=P(\text{red}\mid U_R)$.</p>
+<p>Draws are with replacement (independent given the urn).</p>
+<p>Each student announces the urn she thinks is more likely (ties: follow your own ball).</p>
+${M.box('note', 'Four conditions for a cascade', R`<ol><li>Sequential decisions.</li><li>Private, noisy signals.</li><li>Only <b>actions</b> are observed, not signals.</li><li>Few (discrete) actions.</li></ol>`)}`,
+  math: R`<p><b>The lecture urn (2:1).</b></p>${URN_SVG(2, 1)}
+<ul><li>Student 1, blue: $P(U_B\mid B)=\frac{2/3}{2/3+1/3}=\frac23$ ⇒ says blue (signal revealed).</li><li>Student 2, blue: $P(U_B\mid B,B)=\frac{4/9}{4/9+1/9}=\frac45$ ⇒ blue. (If she draws red: $\frac12$, tie ⇒ follow own ball ⇒ red.)</li><li>Student 3, red, after B, B: likelihoods $\frac23\cdot\frac23\cdot\frac13=\frac4{27}$ vs $\frac13\cdot\frac13\cdot\frac23=\frac2{27}$; posterior $\frac{4/27}{6/27}=\frac23>\frac12$ ⇒ says <b>blue</b>.</li></ul>
+${M.box('note', 'Result', R`<p>$$\boxed{\text{cascade starts when the announced signals of one colour lead by 2}}$$</p><p>Why? With symmetric urns, the posterior depends only on (#blue − #red) among <em>revealed</em> signals. A lead of 2 cannot be overturned by one private ball, so later announcements reveal nothing.</p>`)}
+<p><b>False cascade.</b> If the urn is really red-majority, the first two both draw blue with probability $\frac13\cdot\frac13=\frac19$ — and then <em>everyone</em> says blue, however large the class.</p>
+<p><b>Fragility.</b> Cascades rest on just two signals. Public release of two contrary signals (e.g. two students show their red balls) cancels them; the next student uses her own ball again.</p>
+<p><b>PYQ arithmetic</b> (4 blue + 2 red / 4 red + 2 blue, sequence R, R, B): $P(\cdot\mid U_B)=\frac13\cdot\frac13\cdot\frac23=\frac2{27}$; $P(\cdot\mid U_R)=\frac23\cdot\frac23\cdot\frac13=\frac4{27}$; total $=\frac12(\frac2{27}+\frac4{27})=\frac19$; $P(U_R\mid\cdot)=\frac{4/27}{6/27}=\frac23$.</p>`,
+  vis: R`${(() => { const W = 460, H = 150, xs = i => 30 + i * 52; const seq = ['B', 'B', 'R', 'R', 'B', 'R', 'R', 'B']; let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="cascade">`; seq.forEach((c, i) => { const say = 'blue'; s += `<circle cx="${xs(i) + 20}" cy="40" r="11" fill="var(--${c === 'B' ? 'acc' : 'bad'})"/><text x="${xs(i) + 20}" y="20" font-size="11" text-anchor="middle">S${i + 1}</text><rect x="${xs(i) + 2}" y="70" width="36" height="22" rx="5" fill="var(--acc)" opacity="${i < 2 ? 0.9 : 0.35}"/><text x="${xs(i) + 20}" y="85" font-size="11" text-anchor="middle" fill="#fff">${say}</text>`; }); s += `<text x="${xs(0)}" y="118" font-size="11.5" fill="var(--good)">signals revealed</text><text x="${xs(2)}" y="118" font-size="11.5" fill="var(--muted)">cascade: announcements carry no information, whatever the ball</text></svg>`; return `<div class="fig">${s}</div><div class="mcap">Private balls (top) vs public announcements (bottom). After two blues, every student says blue.</div>`; })()}`,
+  ex: [
+    { lvl: 'Introductory', t: '3 blue + 1 red urns', q: R`<p>Urns 3B+1R or 3R+1B, equal priors. One ball from the red-majority urn: P(blue)? First student draws red: P(red-majority)? Should she guess blue?</p>`, s: R`<p>P(blue | red-maj) = 1/4. Posterior $\frac{3/4}{3/4+1/4}=\frac34$. She should guess red — <b>No</b> to “blue”.</p>` },
+    { lvl: 'Standard', t: 'Sequence (R, R, B), 3:1 urns', q: R`<p>Likelihood under each urn, total, posterior P(red-majority).</p>`, s: (() => { const u = urnSeq(3, 1, ['R', 'R', 'B']); return R`<p>Blue-maj: $\frac14\cdot\frac14\cdot\frac34=${FR(...u.pB)}$. Red-maj: $\frac34\cdot\frac34\cdot\frac14=${FR(...u.pR)}$. Total: $\frac12(\frac{3}{64}+\frac{9}{64})=${FR(...u.tot)}$. Posterior red: $${FR(...u.postR)}$.</p><p><b>Now suppose</b> the third ball were R too: posterior red $=\frac{27}{27+1}=\frac{27}{28}$.</p>`; })() },
+    { lvl: 'Exam-level', t: 'Does the cascade start?', q: R`<p>4B+1R urns. Students 1 and 2 announced blue (and followed their balls). Student 3 draws red. What does she announce, and why does student 4 learn nothing from it?</p>`, s: R`<p>Posterior blue $=\frac{(4/5)^2(1/5)}{(4/5)^2(1/5)+(1/5)^2(4/5)}=\frac{16}{16+4}=\frac45$ ⇒ “blue”. She would say blue with either ball, so her announcement is uninformative; student 4 faces the same two revealed blues and also says blue.</p>` }],
+  conn: R`<p>Pure <a href="#/c/bayes">Bayes’ rule</a> (Week 6). Breaks the <a href="#/c/jury">Condorcet jury theorem</a> under sequential voting. Real life: bestseller lists, bank runs, viral products, fashion — and why releasing raw data (not just choices) can break a bad cascade.</p>`,
+  mis: R`<ul><li>Herding ≠ irrationality: each step is Bayes-optimal.</li><li>Multiplying likelihoods but forgetting the ½ prior in the <b>total</b> probability (2025 T2 key 1/9, not 2/9).</li><li>“P(blue | red-majority)” vs “P(red-majority | blue)” — read which way the bar goes.</li></ul>`,
+  exam: R`${M.exam(R`<p>Template: (1) $\frac{m}{k+m}$ or $\frac{k}{k+m}$; (2) posterior after one ball = signal accuracy; (3) multiply three likelihoods per urn; (4) total = average of the two; (5) posterior = own likelihood ÷ sum. Five items, two formulas.</p>`)}` });
+
+/* ---------------- majority & agenda ---------------- */
+C({ id: 'majority', week: 8, title: 'Preferences, majority rule, Condorcet cycles and agenda setting', pri: 'Medium',
+  src: { notes: '✓ W8 §3.2–3.3, §5.3', text: '✓ Easley & Kleinberg Ch. 23', lec: '✓ W8_L5–L7' }, prereq: ['prefs'],
+  misShort: 'Assuming the group preference is transitive because each voter’s is.',
+  intu: R`<p>Three friends choose a film: Action (A), Bollywood (B), Comedy (C).</p><ul><li>Friend 1: A ≻ B ≻ C.</li><li>Friend 2: B ≻ C ≻ A.</li><li>Friend 3: C ≻ A ≻ B.</li></ul>
+<p>Vote A vs B: friends 1 and 3 prefer A. A wins.</p><p>B vs C: friends 1 and 2 prefer B. B wins.</p><p>C vs A: friends 2 and 3 prefer C. C wins.</p>
+<p>So the group says A ≻ B, B ≻ C, and C ≻ A. A cycle!</p>
+<p>Each friend is perfectly consistent. The group is not.</p>
+<p>This is the <b>Condorcet paradox</b>. And it hands enormous power to whoever decides the <b>order</b> of votes.</p>`,
+  why: R`<ul><li>Lecture content and natural new-pattern items (“who wins under this agenda?”).</li></ul>`,
+  formal: R`<p>A preference $\succsim$ is <b>complete</b> (any two options can be compared) and <b>transitive</b> ($x\succsim y$, $y\succsim z$ ⇒ $x\succsim z$).</p>
+<p><b>Majority rule</b> (2 options, odd number of voters): the option preferred by more voters wins.</p>
+<p><b>Condorcet winner</b>: beats every other option head-to-head (may not exist).</p>
+<p><b>Agenda</b>: an order of pairwise votes; the winner of each vote faces the next option.</p>`,
+  math: R`<table class="t"><tr><th>Agenda</th><th>First vote</th><th>Final</th><th>Winner</th></tr><tr><td>(A vs B), then C</td><td>A beats B</td><td>C vs A</td><td><b>C</b></td></tr><tr><td>(A vs C), then B</td><td>C beats A</td><td>B vs C</td><td><b>B</b></td></tr><tr><td>(B vs C), then A</td><td>B beats C</td><td>A vs B</td><td><b>A</b></td></tr></table>
+${M.box('note', 'Result', R`<p>$$\boxed{\text{with a cycle, the agenda setter can make any option win}}$$</p><p>Rule: the option introduced <b>last</b> wins — it only has to beat one survivor.</p>`)}`,
+  vis: R`<div class="fig"><svg viewBox="0 0 240 190" width="240" role="img" aria-label="cycle"><defs><marker id="arw8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"/></marker></defs>${[['A', 120, 30], ['B', 200, 160], ['C', 40, 160]].map(([l, x, y]) => `<circle cx="${x}" cy="${y}" r="18" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text x="${x}" y="${y + 5}" font-size="14" text-anchor="middle" font-weight="700">${l}</text>`).join('')}<line x1="132" y1="46" x2="188" y2="142" stroke="var(--acc)" stroke-width="2" marker-end="url(#arw8)"/><line x1="180" y1="160" x2="60" y2="160" stroke="var(--acc)" stroke-width="2" marker-end="url(#arw8)"/><line x1="50" y1="144" x2="108" y2="46" stroke="var(--acc)" stroke-width="2" marker-end="url(#arw8)"/></svg></div><div class="mcap">Arrows point from winner to loser: A beats B, B beats C, C beats A.</div>`,
+  ex: [
+    { lvl: 'Introductory', t: 'Condorcet winner', q: R`<p>Voters: A≻B≻C, A≻C≻B, B≻A≻C. Condorcet winner?</p>`, s: R`<p>A beats B (2–1) and C (3–0) ⇒ A.</p>` },
+    { lvl: 'Standard', t: 'Agenda', q: R`<p>In the cycle above, you want B to win. Which agenda?</p>`, s: R`<p>Introduce B last: first A vs C (C wins), then C vs B (B wins).</p>` },
+    { lvl: 'Exam-level', t: 'Two options are safe', q: R`<p>Why does majority rule with two options and an odd number of voters never cycle?</p>`, s: R`<p>With two options there is a single comparison; the majority side is unique (odd voters, strict preferences). Cycles need at least three options.</p>` }],
+  conn: R`<p>Uses <a href="#/c/prefs">preferences</a> (Week 1) and the agenda-setting tree of <a href="#/c/ef-apps">Week 4</a>. Arrow (next) shows this is not a quirk of majority rule. Real life: committee chairs, legislative amendment order.</p>`,
+  mis: R`<ul><li>Individual transitivity does not imply group transitivity.</li><li>The first option voted on is the <em>weakest</em> position, not the strongest.</li></ul>`,
+  exam: R`${M.exam(R`<p>Draw the tournament (who beats whom) first; agenda questions then take seconds.</p>`)}` });
+
+/* ---------------- positional ---------------- */
+C({ id: 'positional', week: 8, title: 'Positional voting: plurality and Borda count (and their paradoxes)', pri: 'High',
+  src: { notes: '✓ W8 §3.4, §5.4', text: '✓ Easley & Kleinberg Ch. 23', lec: '✓ W8_L8, L9' }, prereq: ['majority'],
+  misShort: 'Believing Borda satisfies independence of irrelevant alternatives (it does not).',
+  intu: R`<p>Instead of head-to-head votes, rank everything and hand out points.</p>
+<p><b>Plurality</b>: only your top choice gets a point. Simple — but it ignores everything below the top.</p>
+<p><b>Borda count</b>: with $K$ options, your top gets $K-1$ points, the next $K-2$, …, the last 0.</p>
+<p>Add the points. Highest total wins, and the totals give a full ranking.</p>
+<p>Sounds fair. But watch: add or drop a candidate who has no chance, and the order of the <em>serious</em> candidates can flip.</p>
+<p>That is a violation of <b>independence of irrelevant alternatives (IIA)</b>. It also invites lying: bury your favourite’s main rival at the bottom of your ballot.</p>`,
+  why: R`<ul><li>2024 T2: plurality winner (Q230), Borda group ranking (Q231, 2 marks), two statements about Borda (Q232).</li><li>2024 T3 Q319: the same statements with II negated.</li></ul>`,
+  formal: R`<p>$K$ alternatives; each voter submits a full ranking.</p>
+<p><b>Plurality</b>: score = number of first places.</p>
+<p><b>Borda</b>: position $j$ (1 = top) earns $K-j$ points; score = sum over voters.</p>
+<p><b>IIA</b>: the group’s ranking of $x$ vs $y$ should depend only on how voters rank $x$ vs $y$.</p>`,
+  math: R`<p><b>2024 T2 Borda</b>: voters B≻C≻D≻A, C≻D≻A≻B, D≻A≻B≻C; points 3/2/1/0.</p>
+<table class="t"><tr><th></th><th>Voter 1</th><th>Voter 2</th><th>Voter 3</th><th>Total</th></tr><tr><td>A</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>B</td><td>3</td><td>0</td><td>1</td><td>4</td></tr><tr><td>C</td><td>2</td><td>3</td><td>0</td><td>5</td></tr><tr><td>D</td><td>1</td><td>2</td><td>3</td><td><b>6</b></td></tr></table>
+${M.box('note', 'Result', R`<p>$$\boxed{D\succ C\succ B\succ A}$$ Borda always gives a complete, transitive ranking (ties aside) — but it <b>depends on irrelevant alternatives</b>.</p>`)}
+<p><b>IIA failure (lecture).</b> Voters 1: A≻B≻C≻D, 2: B≻C≻A≻D. Borda: B 5, A 4. Voter 1 misreports A≻C≻D≻B: now A 4, C 4, B 3 — B drops below A although nobody changed their A-vs-B opinion.</p>`,
+  vis: R`<div class="fig"><svg viewBox="0 0 360 150" width="360" role="img" aria-label="borda bars">${[['A', 3], ['B', 4], ['C', 5], ['D', 6]].map(([l, v], i) => `<rect x="${40 + i * 80}" y="${130 - v * 18}" width="46" height="${v * 18}" rx="4" fill="var(--acc)" opacity="${0.35 + v * 0.1}"/><text x="${63 + i * 80}" y="${124 - v * 18}" font-size="12" text-anchor="middle">${v}</text><text x="${63 + i * 80}" y="146" font-size="13" text-anchor="middle" font-weight="700">${l}</text>`).join('')}</svg></div><div class="mcap">2024 T2 Borda totals.</div>`,
+  ex: [
+    { lvl: 'Introductory', t: 'Plurality (2024 T2)', q: R`<p>Votes (thousands): 44 G≻M≻B; 14 G≻B≻M; 20 G only; 70 M≻G≻B; 22 M≻B≻G; 80 B≻M≻G; 39 B only. Plurality winner?</p>`, s: R`<p>Firsts: G 44+14+20 = 78; M 70+22 = 92; B 80+39 = <b>119</b> ⇒ B.</p>` },
+    { lvl: 'Standard', t: 'Borda on the same data', q: R`<p>Use 2/1/0 points; for “G only” / “B only” give the named sweet 2 and the other two 0.</p>`, s: R`<p>G: 2(44+14+20) + 1(70) = 226. M: 2(92) + 1(44+80) = 308. B: 2(119) + 1(14+22) = 274. Borda winner <b>M</b> — a different winner from plurality (B). (Partial ballots are an assumption here.)</p>` },
+    { lvl: 'Exam-level', t: 'Spoiler', q: R`<p>Show with 5 voters that adding a third candidate can change the plurality winner between two others.</p>`, s: R`<p>A vs B: 3 voters A≻B, 2 voters B≻A ⇒ A wins. Add C, ranked first by 2 of the A-voters: firsts A 1, B 2, C 2 ⇒ A no longer wins, though no one changed A-vs-B. Classic spoiler.</p>` }],
+  conn: R`<p>IIA is one of <a href="#/c/arrow">Arrow’s</a> axioms. Real life: Olympic judging, sports MVP votes, Eurovision; plurality spoilers in first-past-the-post elections.</p>`,
+  mis: R`<ul><li>Q232 vs Q319: statement II is phrased “depends” in one paper (true) and “does not depend” in the other (false). Read the verb.</li><li>Using 4/3/2/1 instead of 3/2/1/0 changes nothing in the ranking (constant shift) — but the totals asked as numbers would differ.</li></ul>`,
+  exam: R`${M.exam(R`<p>Build a table candidates × voters with points; sum rows. For statements: Borda ⇒ complete & transitive ✓; independent of irrelevant alternatives ✗.</p>`)}` });
+
+/* ---------------- Arrow ---------------- */
+C({ id: 'arrow', week: 8, title: 'Arrow’s impossibility theorem', pri: 'Medium',
+  src: { notes: '✓ W8 §3.5, §4.4', text: '✓', lec: '✓ W8_L10' }, prereq: ['positional'],
+  misShort: 'Saying Arrow proves “voting is impossible” — it says no rule meets ALL the axioms with ≥ 3 options.',
+  intu: R`<p>Majority rule cycles. Borda breaks IIA. Plurality has spoilers. Is there <em>any</em> perfect rule?</p>
+<p>Arrow listed a few modest wishes for turning individual rankings into a group ranking:</p><ul><li>If everybody prefers x to y, so should the group (<b>unanimity</b>).</li><li>The group’s x-vs-y ranking should depend only on people’s x-vs-y opinions (<b>IIA</b>).</li><li>No single voter always gets their way (<b>no dictator</b>).</li></ul>
+<p>His answer, with three or more options: <b>no rule satisfies all of them</b>. Any rule with the first two is a dictatorship.</p>`,
+  why: R`<ul><li>Conceptual MCQ/statement items; explains why every rule above has a flaw.</li></ul>`,
+  formal: R`<p>Alternatives $A$, $|A|\ge3$. Voters $1,\dots,K$ with complete, transitive rankings.</p><p>A <b>social welfare function</b> $F$ maps every profile of rankings to a group ranking.</p>
+${M.box('note', 'Arrow’s theorem', R`<p>If $|A|\ge3$ and $F$ satisfies <b>Unanimity</b> and <b>IIA</b>, then $F$ is a <b>dictatorship</b>.</p>`)}`,
+  math: R`<p>$$\boxed{\text{Unanimity}+\text{IIA}+|A|\ge3\;\Rightarrow\;\text{Dictator}}$$</p><p>How the familiar rules fail:</p><ul><li>Pairwise majority: unanimity ✓, IIA ✓, no dictator ✓ — but the output may cycle (not a ranking).</li><li>Borda / plurality: give rankings, unanimity ✓, no dictator ✓ — IIA ✗.</li><li>Dictatorship: all three hold formally — but nobody wants it.</li></ul><p>With only <b>two</b> options, majority rule satisfies everything (May’s theorem).</p>`,
+  vis: R`<div class="fig"><table class="t"><tr><th>Rule</th><th>Always a ranking</th><th>Unanimity</th><th>IIA</th><th>No dictator</th></tr><tr><td>Pairwise majority</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Borda</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td></tr><tr><td>Plurality</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td></tr><tr><td>Dictatorship</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr></table></div><div class="mcap">Every row has a ✗ — that is Arrow’s theorem in one table.</div>`,
+  ex: [
+    { lvl: 'Introductory', t: 'Which axiom?', q: R`<p>Borda ranks B above A; a losing candidate C is removed and now A is above B. Which axiom fails?</p>`, s: R`<p>IIA.</p>` },
+    { lvl: 'Standard', t: 'Two options', q: R`<p>Does Arrow’s theorem apply to a yes/no referendum?</p>`, s: R`<p>No — it needs at least three alternatives; simple majority works fine with two.</p>` },
+    { lvl: 'Exam-level', t: 'Statement', q: R`<p>“Arrow shows that majority rule is a dictatorship.” True?</p>`, s: R`<p>False. Majority rule is not a dictatorship; it fails to always produce a transitive ranking. Arrow says no rule can have all properties at once.</p>` }],
+  conn: R`<p>Formalises the problems seen in <a href="#/c/majority">majority voting</a> and <a href="#/c/positional">Borda</a>. Nobel prize 1972.</p>`,
+  mis: R`<ul><li>Forgetting the “at least three alternatives” condition.</li><li>Listing transitivity of individuals as one of Arrow’s conclusions — it is an assumption.</li></ul>`,
+  exam: R`${M.exam(R`<p>Memorise the three axioms by name and the conclusion (dictatorship).</p>`)}` });
+
+/* ---------------- jury theorem ---------------- */
+C({ id: 'jury', week: 8, title: 'Condorcet jury theorem and when it breaks', pri: 'Supporting',
+  src: { notes: '✓ W8 §3.6, §4.5, §5.5', text: '✓ Easley & Kleinberg Ch. 23', lec: '✓ W8_L11, L12' }, prereq: ['bayes', 'cascade'],
+  misShort: 'Assuming sincere voting is always an equilibrium (pivotal reasoning can make voters ignore their signal).',
+  intu: R`<p>Now voters agree on the goal — say, convict only the guilty — but each has only a noisy clue.</p>
+<p>Each juror is right with probability $q$, a bit more than ½.</p>
+<p>One juror alone: right 60% of the time. Three jurors voting by majority: right more often. A hundred: almost always.</p>
+<p>That is the <b>Condorcet jury theorem</b>: majority voting aggregates information.</p>
+<p>But two things break it:</p><ul><li><b>Strategic voting</b>: my vote matters only when the others are split. Thinking about <em>that</em> case can make me vote against my own clue.</li><li><b>Sequential voting</b>: voting one after another re-creates an <a href="#/c/cascade">information cascade</a>.</li></ul>`,
+  why: R`<ul><li>Statement items linking cascades, Bayes and voting.</li></ul>`,
+  formal: R`<p>State $X$ or $Y$, prior ½. Each voter’s signal is correct with probability $q>\frac12$, independently. $N$ odd voters vote sincerely and simultaneously; majority decides.</p>
+${M.box('note', 'Theorem', R`<p>$P(\text{majority correct})=\sum_{k=(N+1)/2}^{N}\binom Nk q^k(1-q)^{N-k}$, which increases to 1 as $N\to\infty$.</p>`)}`,
+  math: R`<p><b>N = 3, q = 0.6:</b> $q^3+3q^2(1-q)=0.216+0.432=0.648>0.6$.</p><p><b>N = 5, q = 0.6:</b> $0.6^5+5(0.6^4)(0.4)+10(0.6^3)(0.4^2)=0.078+0.259+0.346=0.683$.</p>
+<p>$$\boxed{\text{more independent sincere voters}\Rightarrow\text{more likely correct}}$$</p>
+<p><b>Pivotal breakdown (lecture urn):</b> pure urn (10 white) or mixed (1 white, 9 green). A green draw proves “mixed”. If I draw white, my vote matters only if one other voter says pure and one says mixed — but “mixed” means that voter saw green, which proves mixed. So when pivotal I should vote <b>mixed</b> even holding white. Sincere voting is not an equilibrium.</p>`,
+  vis: R`${M.plot({ xr: [1, 21], yr: [0.5, 1], xt: [[1, '1'], [5, '5'], [11, '11'], [21, '21']], yt: [[0.5, '0.5'], [0.75, '0.75'], [1, '1']], xlab: 'N', ylab: 'P(correct)', lines: [{ f: n => { const N = Math.max(1, Math.round(n) | 1); let s = 0, c = 1; const q = 0.6; const C2 = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }; for (let k = (N + 1) / 2; k <= N; k++) s += C2(N, k) * Math.pow(q, k) * Math.pow(1 - q, N - k); return s; }, lab: 'q = 0.6' }], cap: 'Majority accuracy rises with the number of voters (odd N, q = 0.6).' })}`,
+  ex: [
+    { lvl: 'Introductory', t: 'Three jurors', q: R`<p>q = 0.7, N = 3. P(majority correct)?</p>`, s: R`<p>$0.343+3(0.49)(0.3)=0.343+0.441=0.784$.</p>` },
+    { lvl: 'Standard', t: 'Single-voter posterior', q: R`<p>Prior ½, signal accuracy q. Posterior after one signal?</p>`, s: R`<p>$\frac{q\cdot\frac12}{q\cdot\frac12+(1-q)\frac12}=q$.</p>` },
+    { lvl: 'Exam-level', t: 'Sequential juries', q: R`<p>Why can sequential public voting make a large jury no better than two jurors?</p>`, s: R`<p>After two matching votes a cascade can start; later voters ignore their signals, so only two signals are ever aggregated.</p>` }],
+  conn: R`<p>Combines <a href="#/c/bayes">Bayes</a> and <a href="#/c/cascade">cascades</a>; contrasts preference aggregation (<a href="#/c/arrow">Arrow</a>) with information aggregation. Real life: wisdom of crowds — and its failure when people see each other’s answers first.</p>`,
+  mis: R`<ul><li>The theorem needs independence and sincere, simultaneous voting.</li></ul>`,
+  exam: R`${M.exam(R`<p>Know the binomial sum for N = 3 and the two breakdowns by name.</p>`)}` });
+
+/* ---------------- Week 8 checkpoints ---------------- */
+Q({ id: 'cp-cascade-1', cp: 'cascade', week: 8, diff: 'Easy', cat: 'Information cascades', type: 'num', stem: R`Urns 5 blue + 1 red or 5 red + 1 blue, equal priors. One ball from the blue-majority urn: P(red)?`, ans: 1 / 6, tol: 0.002, ansText: '1/6', sol: R`<p>1 red of 6.</p>` });
+Q({ id: 'cp-cascade-2', cp: 'cascade', week: 8, diff: 'Moderate', cat: 'Information cascades', type: 'num', stem: R`Same 5:1 urns. Sequence (B, R, R). P(sequence | blue-majority)?`, ans: 5 / 216, tol: 0.0005, ansText: '5/216', sol: R`<p>$\frac56\cdot\frac16\cdot\frac16=\frac5{216}$.</p>` });
+Q({ id: 'cp-cascade-3', cp: 'cascade', week: 8, diff: 'Difficult', cat: 'Information cascades', type: 'num', stem: R`Same 5:1 urns, sequence (B, R, R). Posterior P(red-majority)?`, ans: 5 / 6, tol: 0.002, ansText: '5/6', sol: R`<p>Under red-maj: $\frac16\cdot\frac56\cdot\frac56=\frac{25}{216}$. Posterior $\frac{25}{25+5}=\frac56$.</p>` });
+Q({ id: 'cp-cascade-4', cp: 'cascade', week: 8, diff: 'Moderate', cat: 'Information cascades', type: 'num', stem: R`2:1 urns (lecture). True urn is red-majority. Probability the first two students both draw blue (a false cascade to blue)?`, ans: 1 / 9, tol: 0.002, ansText: '1/9', sol: R`<p>$\frac13\cdot\frac13$.</p>` });
+Q({ id: 'cp-cascade-5', cp: 'cascade', week: 8, diff: 'Moderate', cat: 'Information cascades', type: 'mcq', stem: R`Which is NOT a condition for an information cascade?`, opts: ['Sequential decisions', 'Private signals', 'Others’ signals are observed directly', 'Discrete actions'], ans: 2, sol: R`<p>Only actions are observed; if signals were public, no information would be lost.</p>`, why: ['Required.', 'Required.', 'Correct — this prevents cascades.', 'Required.'] });
+Q({ id: 'cp-cascade-6', cp: 'cascade', week: 8, diff: 'Moderate', cat: 'Information cascades', type: 'short', stem: R`Explain why the third student’s announcement in a cascade carries no information, and why cascades are fragile.`, sol: R`<p>She announces the cascade colour whatever her ball, so the announcement is independent of her signal. Cascades rest on only two revealed signals, so a small amount of public contrary information (two revealed opposite balls) cancels them.</p>` });
+Q({ id: 'cp-majority-1', cp: 'majority', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'mcq', stem: R`Voters A≻B≻C, B≻C≻A, C≻A≻B. Agenda: first B vs C, winner vs A. Winner?`, opts: ['A', 'B', 'C', 'Tie'], ans: 0, sol: R`<p>B beats C; A beats B.</p>`, why: ['Correct.', 'Loses the final.', 'Out in round 1.', 'No ties with 3 voters.'] });
+Q({ id: 'cp-majority-2', cp: 'majority', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'mcq', stem: R`A Condorcet winner is`, opts: ['The plurality winner', 'An option that beats every other option in pairwise majority votes', 'The Borda winner', 'The option ranked last by nobody'], ans: 1, sol: R`<p>Definition.</p>`, why: ['Not necessarily.', 'Correct.', 'Not necessarily.', 'No.'] });
+Q({ id: 'cp-majority-3', cp: 'majority', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'short', stem: R`Why does the option introduced last in a sequential agenda have an advantage when preferences cycle?`, sol: R`<p>It needs to beat only the survivor of earlier rounds; with a cycle, some option beats any given survivor, so the setter can place the desired option last against an option it beats.</p>` });
+Q({ id: 'cp-positional-1', cp: 'positional', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'num', stem: R`Borda (2/1/0) with voters A≻B≻C (4 voters), B≻C≻A (3 voters), C≻A≻B (2 voters). Score of A?`, ans: 10, sol: R`<p>A: 4×2 + 3×0 + 2×1 = 10. (B: 4+6 = 10; C: 3+4 = 7.)</p>` });
+Q({ id: 'cp-positional-2', cp: 'positional', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'mcq', stem: R`Same profile. Plurality winner?`, opts: ['A', 'B', 'C', 'Tie A–B'], ans: 0, sol: R`<p>Firsts A 4, B 3, C 2.</p>`, why: ['Correct.', '3 firsts.', '2 firsts.', 'Borda ties, plurality does not.'] });
+Q({ id: 'cp-positional-3', cp: 'positional', week: 8, diff: 'Difficult', cat: 'Social choice', type: 'mcq', stem: R`Statements: I. Borda (ignoring ties) always gives a complete, transitive ranking. II. Plurality satisfies IIA.`, opts: ['Only I', 'Only II', 'Both', 'Neither'], ans: 0, sol: R`<p>Plurality has spoiler effects ⇒ IIA fails.</p>`, why: ['Correct.', 'II false.', 'II false.', 'I true.'] });
+Q({ id: 'cp-positional-4', cp: 'positional', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'short', stem: R`Give an example of strategic misreporting under Borda.`, sol: R`<p>A voter who prefers A≻B≻C≻D reports A≻C≻D≻B, pushing the main rival B to the bottom to reduce B’s total and help A win.</p>` });
+Q({ id: 'cp-arrow-1', cp: 'arrow', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'mcq', stem: R`Arrow’s theorem: with at least three alternatives, any social welfare function satisfying unanimity and IIA is`, opts: ['Majority rule', 'Borda count', 'A dictatorship', 'Impossible to define'], ans: 2, sol: R`<p>Dictatorship.</p>`, why: ['Majority may cycle.', 'Violates IIA.', 'Correct.', 'Dictatorship exists.'] });
+Q({ id: 'cp-arrow-2', cp: 'arrow', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'mcq', stem: R`Which is NOT one of Arrow’s conditions?`, opts: ['Unanimity', 'Independence of irrelevant alternatives', 'Non-dictatorship', 'Strategy-proofness'], ans: 3, sol: R`<p>Strategy-proofness belongs to the Gibbard–Satterthwaite theorem.</p>`, why: ['Arrow.', 'Arrow.', 'Arrow.', 'Correct.'] });
+Q({ id: 'cp-arrow-3', cp: 'arrow', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'short', stem: R`State Arrow’s theorem in one sentence and say why it does not apply to two-option referendums.`, sol: R`<p>With three or more alternatives, every rule turning individual rankings into a group ranking that respects unanimity and IIA is a dictatorship. With two options, simple majority satisfies all conditions.</p>` });
+Q({ id: 'cp-jury-1', cp: 'jury', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'num', stem: R`Condorcet jury: N = 3, q = 0.8. P(majority correct)?`, ans: 0.896, sol: R`<p>$0.512+3(0.64)(0.2)=0.896$.</p>` });
+Q({ id: 'cp-jury-2', cp: 'jury', week: 8, diff: 'Moderate', cat: 'Social choice', type: 'mcq', stem: R`Which breaks the Condorcet jury theorem?`, opts: ['Adding more independent sincere voters', 'Sequential public voting', 'Raising q', 'Equal priors'], ans: 1, sol: R`<p>Sequential voting creates cascades.</p>`, why: ['Helps.', 'Correct.', 'Helps.', 'Standard assumption.'] });
+Q({ id: 'cp-jury-3', cp: 'jury', week: 8, diff: 'Difficult', cat: 'Social choice', type: 'short', stem: R`Explain pivotal reasoning and why it can make sincere voting fail.`, sol: R`<p>A vote matters only when it is decisive (others split). Conditioning on that event changes beliefs — e.g. if a split implies someone saw conclusive evidence, a voter should vote with that evidence even against her own signal.</p>` });
 
 /* ===================== PREVIOUS-YEAR QUESTIONS (PYQ) =====================
    Every item below is an original quiz item from the supplied papers (folder "q1 pyqs").
@@ -2242,7 +2415,7 @@ PQ2('2024 T3', 301, 1, 'MCQ', Object.assign({}, campCommon, { cs: ['continuous-n
   PQ2(p, q, 1, 'MCQ', Object.assign({}, campCommon, { diff: 'Easy', type: 'mcq', stem: st, opts: PO, ans: 3, sol: R`<p>$v_i(0,0)=0$.</p>`, why: ['No.', 'No.', 'That is the NE payoff.', 'Correct.'] })));
 const DEV_SOL = R`<p>Rival keeps $a_j=0$: $BR(0)=\frac12$. Payoff $\frac12-0+0-\frac14=\frac14$.</p>`;
 PQ2('2024 T3', 305, 2, 'MCQ', Object.assign({}, campCommon, { diff: 'Moderate', type: 'mcq', keyNote: 'The question sentence is an image in the paper: “What should be the level of campaign a player should choose if wants to deviate from the agreement to get the payoff of 1/4”.', stem: R`Now assume that this game is repeated infinitely. If the parties cooperate and sign a binding agreement on how much to campaign, they choose a1 = a2 = 0. What should be the level of campaign a player should choose if wants to deviate from the agreement to get the payoff of $\frac14$`, opts: ['1', '1/2', '1/3', '1/4'], ans: 1, sol: DEV_SOL, why: ['Payoff 1 − 1 = 0.', 'Correct.', 'Payoff 1/3 − 1/9 = 2/9.', 'Payoff 1/4 − 1/16 = 3/16.'] }));
-PQ2('2025 T2', 129, 1, 'MCQ', Object.assign({}, campCommon, { diff: 'Moderate', type: 'mcq', keyNote: 'Stem and options are images in the paper; the stem image reads “What should be the level of campaign a player should choose if wants to deviate from the agreement to get the payoff of 1/4”. The option images could not be read from the file; options shown are those of the identical 2024 T3 item, and the key (2nd option) matches 1/2.', stem: R`Now assume that this game is repeated infinitely and the parties cooperate and sign a binding agreement on how much to campaign according to the Q8 & Q9. What should be the level of campaign a player should choose if wants to deviate from the agreement to get the payoff of $\frac14$`, opts: ['1', '1/2', '1/3', '1/4'], ans: 1, sol: DEV_SOL, why: ['Payoff 0.', 'Correct.', 'Payoff 2/9.', 'Payoff 3/16.'] }));
+PQ2('2025 T2', 129, 1, 'MCQ', Object.assign({}, campCommon, { diff: 'Moderate', type: 'mcq', keyNote: 'The question sentence is an image and the options are fraction glyphs lost in the text layer; both transcribed from the rendered page (options 1, ½, ⅓, ¼; green tick on ½).', stem: R`Now assume that this game is repeated infinitely and the parties cooperate and sign a binding agreement on how much to campaign according to the Q8 & Q9. What should be the level of campaign a player should choose if wants to deviate from the agreement to get the payoff of $\frac14$`, opts: ['1', '1/2', '1/3', '1/4'], ans: 1, sol: DEV_SOL, why: ['Payoff 0.', 'Correct.', 'Payoff 2/9.', 'Payoff 3/16.'] }));
 const DELTA_SOL = R`<p>Grim trigger: cooperate $\frac{0}{1-\delta}=0$; deviate $\frac14+\frac{\delta(-1)}{1-\delta}$. Agreement holds iff $0\ge\frac14(1-\delta)-\delta$ ⇔ $\delta\ge\frac15$ (formula $\frac{T-R}{T-P}=\frac{1/4-0}{1/4+1}$). So it can <b>not</b> be supported for $\delta<\frac15$; the key writes this as $\delta\le\frac15$ (at exactly 1/5 a player is indifferent).</p>`;
 [['2024 T3', 306, 2, 'Now assume that this game is repeated infinitely. If the parties cooperate and sign a binding agreement on how much to campaign, they choose a1 = a2 = 0.'], ['2025 T2', 130, 1, 'Now assume that this game is repeated infinitely and the parties cooperate and sign a binding agreement on how much to campaign according to the Q8 & Q9.']].forEach(([p, q, mk, st]) =>
   PQ2(p, q, mk, 'MCQ', Object.assign({}, campCommon, { diff: 'Difficult', type: 'mcq', keyNote: 'The question sentence and options are images in the paper; transcribed from the rendered page.', stem: st + R` For which discount factors $\delta\in(0,1)$ can this agreement not be supported as a subgame perfect equilibrium of the infinitely repeated game?`, opts: ['δ ≥ 1/5', 'δ ≤ 1/5', 'δ ≥ 1/3', 'δ ≤ 1/3'], ans: 1, sol: DELTA_SOL,
@@ -2367,6 +2540,108 @@ VQ({ id: 'V2-gs-stable', week: 7, cs: ['matching'], diff: 'Difficult', cat: 'Mat
 VQ({ id: 'V2-gs-none', week: 7, cs: ['gale-shapley'], diff: 'Difficult', cat: 'Matching', type: 'mcq', ctx: RTABS(GS_T.t25b.men, GS_T.t25b.women, GS_T.t25b.W, GS_T.t25b.M), stem: R`Variation (NEW): 2025-T2 tables, but now the WOMEN propose. Which women end up unmatched?`, opts: (() => { const S = gsSolve(GS_T.t25b, false); const u = S.res.match; const none = ['A', 'B', 'C', 'D', 'E'].filter(w => u[w] === 'None').join(' and '); return [none, 'A and D', 'B and E', 'Nobody'].filter((v, i, a) => a.indexOf(v) === i).concat(['C and D']).slice(0, 4); })(), ans: 0, sol: (() => { const S = gsSolve(GS_T.t25b, false); return gsSol(S, false, 'a'); })(), why: ['Correct (computed).', 'Check the women-proposing run.', 'Check the run.', 'Only three men.'] }, fam2(q => q.paper === 'Q2 2025 T2' && q.cs[0] === 'gale-shapley'));
 const S24cM = gsSolve(GS_T.t24c, true);
 VQ({ id: 'V2-gs-women', week: 7, cs: ['gs-optimal', 'gale-shapley'], diff: 'Difficult', cat: 'Matching', type: 'mcq', ctx: RTABS(GS_T.t24c.men, GS_T.t24c.women, GS_T.t24c.W, GS_T.t24c.M), stem: R`Variation (NEW): 2024-T3 tables (0 = unacceptable), but now the MEN propose. Mr. d will be paired with`, opts: ['A', 'B', 'C', 'None'], ans: ['A', 'B', 'C', 'None'].indexOf(S24cM.res.match.d), sol: gsSol(S24cM, true, 'd') + R`<p>Women-proposing gave d–A. ${S24cM.res.match.d === 'A' ? 'Same partner — compare the other men to see whether the two stable matchings differ.' : 'Different partner: the proposing side matters here.'}</p>`, why: ['A', 'B', 'C', 'None'].map(x => x === S24cM.res.match.d ? 'Correct (computed).' : 'Not the men-proposing outcome.') }, fam2(q => q.paper === 'Q2 2024 T3' && q.cs[0] === 'gale-shapley'));
+
+/* ---------- Week 8: information cascades (urn experiment) ---------- */
+/* Every key is re-derived from urnSeq() at load; a mismatch throws. */
+const casC = { week: 8, cs: ['cascade', 'bayes'], cat: 'Information cascades', keyNote: 'Options are fractions in the text layer; key = green tick in the paper, re-derived by urnSeq() at load.' };
+const casCtx = (k, m, ballsWord, tail) => R`<p>Consider the example of cascade discussed in the lecture but with a modification that now the urn is containing either ${k} blue balls and ${m} red ${ballsWord} or ${k} red balls and ${m} blue ${ballsWord} with equal probability. That simply means that the urn is equally likely to be blue-majority urn or red-majority urn. We assume everyone hears what the previous individuals report and get their own private signal by randomly drawing one ball from the urn.</p><p>${tail}</p>${URN_SVG(k, m)}`;
+const fval = s => { const p = String(s).split('/'); return p.length === 2 ? +p[0] / +p[1] : NaN; };
+/* d: {t:'one', urn, col} P(col | urn) | {t:'post', urn, col} P(urn | col) | {t:'guess'} | {t:'lik', urn} | {t:'tot'} | {t:'postR'} */
+function casVal(k, m, seq, d) {
+  const N = k + m, u = urnSeq(k, m, seq);
+  if (d.t === 'one' || d.t === 'post') { const maj = d.urn === d.col; return maj ? [k, N] : [m, N]; }
+  if (d.t === 'lik') return d.urn === 'B' ? u.pB : u.pR;
+  if (d.t === 'tot') return u.tot;
+  if (d.t === 'postR') return u.postR;
+}
+const cn = c => c === 'B' ? 'blue' : 'red';
+function casSol(k, m, seq, d) {
+  const N = k + m, u = urnSeq(k, m, seq), A = FR(k, N), B = FR(m, N), sq = seq.map(cn).join(', ');
+  const fB = seq.map(c => c === 'B' ? A : B).join('\\cdot'), fR = seq.map(c => c === 'R' ? A : B).join('\\cdot');
+  if (d.t === 'one') return R`<p>The ${cn(d.urn)}-majority urn holds ${d.urn === d.col ? k : m} ${cn(d.col)} of ${N} balls ⇒ $${FR(...casVal(k, m, seq, d))}$.</p>`;
+  if (d.t === 'post') { const l = casVal(k, m, seq, d); return R`<p>Bayes with equal priors: $P=\frac{P(\text{${cn(d.col)}}\mid U)\cdot\frac12}{\frac{${k}}{${N}}\cdot\frac12+\frac{${m}}{${N}}\cdot\frac12}=${FR(...l)}$. With a ½–½ prior the posterior after one ball equals the probability of that ball under the urn.</p>`; }
+  if (d.t === 'lik') return R`<p>Draws are with replacement, so multiply: $P(${sq}\mid U_${d.urn})=${d.urn === 'B' ? fB : fR}=${FR(...casVal(k, m, seq, d))}$.</p>`;
+  if (d.t === 'tot') return R`<p>$P=\tfrac12\cdot${FR(...u.pB)}+\tfrac12\cdot${FR(...u.pR)}=${FR(...u.tot)}$.</p>`;
+  if (d.t === 'postR') return R`<p>$P(U_R\mid ${sq})=\frac{${FR(...u.pR)}}{${FR(...u.pB)}+${FR(...u.pR)}}=${FR(...u.postR)}$ (the ½ priors cancel).</p>`;
+}
+function casBlock(paper, k, m, seq, ballsWord, tail, items) {
+  const ctx = casCtx(k, m, ballsWord, tail);
+  items.forEach(([qno, marks, stem, opts, key, d, diff]) => {
+    let sol;
+    if (d.t === 'guess') { if (key !== 1 || opts[1] !== 'No') throw new Error('cascade guess key ' + paper + qno); sol = R`<p>After a red ball, P(red-majority) = ${FR(k, k + m)} > ½, so she should guess <b>red</b>: the answer is <b>No</b>. The first student has no history — she simply follows her own ball.</p>`; }
+    else {
+      const v = casVal(k, m, seq, d), want = v[0] / v[1];
+      if (Math.abs(fval(opts[key]) - want) > 1e-9) throw new Error('cascade key mismatch ' + paper + ' ' + qno + ': ' + opts[key] + ' vs ' + FR(...v));
+      sol = casSol(k, m, seq, d);
+    }
+    PQ2(paper, qno, marks, 'MCQ', Object.assign({}, casC, { diff: diff || 'Easy', type: 'mcq', ctx, stem, opts, ans: key, sol,
+      trap: d.t === 'tot' ? R`<p>Forgetting the ½ priors: the sum of the two likelihoods is not a probability of the sequence.</p>` : d.t === 'one' || d.t === 'post' ? R`<p>Read the bar: P(ball | urn) and P(urn | ball) are different questions (here equal numbers only because the prior is ½–½).</p>` : undefined,
+      why: opts.map((o, j) => j === key ? 'Correct.' : 'Does not match the computation.') }));
+  });
+}
+const SQ = (s, q) => R`Now suppose, ${s}first three students draw the ball in the sequence (${q}). ` ;
+const RRB = 'Red, Red, Blue', BBR = 'Blue, Blue, Red';
+const casStd = (paper, q0, tail, mk) => casBlock(paper, 3, 1, ['R', 'R', 'B'], 'ball', tail, [
+  [q0, mk[0], 'Suppose one ball is picked from the red majority urn. What is the probability that the ball is blue?', ['1/4', '3/4', '1/5', '3/5'], 0, { t: 'one', urn: 'R', col: 'B' }],
+  [q0 + 1, mk[1], 'What is the probability that the urn is red-majority if the first student draws a red ball?', ['2/5', '3/5', '3/4', '1/4'], 2, { t: 'post', urn: 'R', col: 'R' }],
+  [q0 + 2, mk[2], 'Should the first student guess the urn to be blue majority (in continuation to the previous question)?', ['Yes', 'No'], 1, { t: 'guess' }],
+  [q0 + 3, mk[3], SQ('', RRB) + 'What is the probability of getting this sequence if the urn is a blue-majority urn?', ['3/64', '9/64', '3/16', '9/16'], 0, { t: 'lik', urn: 'B' }, 'Moderate'],
+  [q0 + 4, mk[4], SQ('', RRB) + 'What is the probability of getting this sequence if the urn is a red-majority urn?', ['3/64', '9/64', '3/16', '9/16'], 1, { t: 'lik', urn: 'R' }, 'Moderate'],
+  [q0 + 5, mk[5], SQ('', RRB) + 'What is the total probability of getting this sequence?', ['3/16', '9/32', '9/16', '3/32'], 3, { t: 'tot' }, 'Moderate'],
+  [q0 + 6, mk[6], SQ('', RRB) + 'What is the probability of urn being red-majority in this scenario?', ['3/16', '1/4', '3/64', '3/4'], 3, { t: 'postR' }, 'Moderate']]);
+casStd('2024 T2', 223, 'Based on the above data, answer the given subquestions.', [1, 2, 1, 1, 1, 1, 1]);
+casStd('2025 T3', 315, 'Based on the data,answer the given subquestions', [1, 2, 1, 1, 1, 1, 1]);
+casBlock('2024 T3', 4, 1, ['B', 'B', 'R'], 'ball', 'Based on the above data answer the given subquestions.', [
+  [295, 1, 'Suppose one ball is picked from the blue majority urn. What is the probability that the ball is blue?', ['1/4', '3/4', '1/5', '4/5'], 3, { t: 'one', urn: 'B', col: 'B' }],
+  [296, 2, 'What is the probability that the urn is blue-majority if the first student draws a red ball?', ['1/5', '4/5', '3/4', '1/4'], 0, { t: 'post', urn: 'B', col: 'R' }],
+  [297, 1, SQ('', BBR) + 'What is the probability of getting this sequence if the urn is a blue-majority urn?', ['3/64', '4/125', '16/125', '9/125'], 2, { t: 'lik', urn: 'B' }, 'Moderate'],
+  [298, 1, SQ('', BBR) + 'What is the probability of getting this sequence if the urn is a red-majority urn?', ['3/64', '9/125', '16/125', '4/125'], 3, { t: 'lik', urn: 'R' }, 'Moderate'],
+  [299, 1, SQ('', BBR) + 'What is the total probability of getting this sequence?', ['2/25', '9/25', '6/125', '3/125'], 0, { t: 'tot' }, 'Moderate'],
+  [300, 2, SQ('', BBR) + 'What is the probability of urn being red-majority in this scenario?', ['3/25', '1/5', '4/5', '9/25'], 1, { t: 'postR' }, 'Moderate']]);
+casBlock('2025 T2', 4, 2, ['B', 'B', 'R'], 'ball', 'Based on the above data, answer the given subquestions.', [
+  [133, 1, 'Suppose one ball is picked from the red majority urn. What is the probability that the ball is blue?', ['1/3', '3/4', '1/4', '2/3'], 0, { t: 'one', urn: 'R', col: 'B' }],
+  [134, 1, 'What is the probability that the urn is majority-red if the first student draws a blue ball?', ['1/5', '4/5', '2/3', '1/3'], 3, { t: 'post', urn: 'R', col: 'B' }],
+  [135, 1, SQ('', BBR) + 'What is the probability of getting this sequence if the urn is a blue-majority urn?', ['5/27', '4/27', '16/125', '9/125'], 1, { t: 'lik', urn: 'B' }, 'Moderate'],
+  [136, 1, SQ('', BBR) + 'What is the probability of getting this sequence if the urn is a red-majority urn?', ['2/27', '5/27', '5/216', '7/216'], 0, { t: 'lik', urn: 'R' }, 'Moderate'],
+  [137, 1, SQ('', BBR) + 'What is the total probability of getting this sequence?', ['1/25', '2/25', '1/9', '2/9'], 2, { t: 'tot' }, 'Moderate'],
+  [138, 2, SQ('', BBR) + 'What is the probability of urn being red-majority in this scenario?', ['2/3', '1/25', '4/25', '1/3'], 3, { t: 'postR' }, 'Moderate']]);
+casBlock('2026 T2', 4, 2, ['R', 'R', 'B'], 'balls', 'Based on the above data, answer the given subquestions.', [
+  [24, 1, 'Suppose one ball is picked from the red majority urn. What is the probability that the ball is blue?', ['1/3', '1/4', '1/2', '2/3'], 0, { t: 'one', urn: 'R', col: 'B' }],
+  [25, 2, 'What is the probability that the urn is red majority if the first student draws a red ball?', ['2/4', '1/3', '2/3', '1/4'], 2, { t: 'post', urn: 'R', col: 'R' }],
+  [26, 1, SQ('the ', RRB) + 'What is the probability of getting this sequence if the urn is a blue majority urn?', ['2/27', '4/27', '1/27', '6/27'], 0, { t: 'lik', urn: 'B' }, 'Moderate'],
+  [27, 1, SQ('the ', RRB) + 'What is the probability of getting this sequence if the urn is a red majority urn?', ['1/27', '4/27', '6/27', '2/27'], 1, { t: 'lik', urn: 'R' }, 'Moderate'],
+  [28, 2, SQ('the ', RRB) + 'What is the total probability of getting this sequence?', ['1/27', '1/9', '4/27', '4/9'], 1, { t: 'tot' }, 'Moderate'],
+  [29, 1, SQ('the ', RRB) + 'What is the probability of the urn being red majority in this scenario?', ['3/6', '1/3', '2/3', '1/6'], 2, { t: 'postR' }, 'Moderate']]);
+
+/* ---------- Week 8: voting ---------- */
+const vC = { week: 8, cat: 'Social choice', keyNote: TBL };
+const SWEETS = R`<table class="t"><tr><th>Number of voters (thousands)</th><td>44</td><td>14</td><td>20</td><td>70</td><td>22</td><td>80</td><td>39</td></tr><tr><th>1st choice</th><td>G</td><td>G</td><td>G</td><td>M</td><td>M</td><td>B</td><td>B</td></tr><tr><th>2nd choice</th><td>M</td><td>B</td><td>—</td><td>G</td><td>B</td><td>M</td><td>—</td></tr><tr><th>3rd choice</th><td>B</td><td>M</td><td>—</td><td>B</td><td>G</td><td>G</td><td>—</td></tr></table>`;
+PQ2('2024 T2', 230, 1, 'MCQ', Object.assign({}, vC, { cs: ['positional'], diff: 'Easy', type: 'mcq', ctx: R`<p>Three sweets are running in an election for the most popular sweet: Gulab jamun (G), Malpua (M), and Balushahi (B). The preference schedule is shown below</p>${SWEETS}`, stem: 'Which candidate wins under the plurality method?', opts: ['M', 'B', 'G', 'Cannot be determined'], ans: 1,
+  sol: R`<p>Count first choices only: G = 44 + 14 + 20 = 78; M = 70 + 22 = 92; B = 80 + 39 = <b>119</b>. B wins.</p>`, trap: R`<p>Adding second choices, or reading the largest single column (80) as decisive by itself.</p>`, why: ['92 first choices.', 'Correct — 119 first choices.', '78 first choices.', 'Plurality needs only first choices, which are given.'] }));
+const BORDA_T = R`<table class="t"><tr><th>Voter 1</th><th>Voter 2</th><th>Voter 3</th></tr><tr><td>B</td><td>C</td><td>D</td></tr><tr><td>C</td><td>D</td><td>A</td></tr><tr><td>D</td><td>A</td><td>B</td></tr><tr><td>A</td><td>B</td><td>C</td></tr></table>`;
+const BORDA_CTX = R`<p>Suppose there are four alternatives, named A, B, C, and D. There are three voters who have the following individual rankings:</p>${BORDA_T}<p>Based on the above data, answer the given subquestions.</p>`;
+PQ2('2024 T2', 231, 2, 'MCQ', Object.assign({}, vC, { cs: ['positional'], diff: 'Moderate', type: 'mcq', ctx: BORDA_CTX, stem: 'Using Borda count, the group ranking will be', opts: ['B ≻ C ≻ D ≻ A', 'D ≻ C ≻ B ≻ A', 'C ≻ D ≻ A ≻ B', 'D ≻ A ≻ B ≻ C'], ans: 1,
+  sol: R`<p>Points 3, 2, 1, 0 by position. A: 0 + 1 + 2 = 3. B: 3 + 0 + 1 = 4. C: 2 + 3 + 0 = 5. D: 1 + 2 + 3 = 6. Ranking D ≻ C ≻ B ≻ A.</p>`, trap: R`<p>The ranking-table columns are voters, read top to bottom. Each option above is one voter’s ranking (or close to it) — a copy of a single voter is never the answer by itself.</p>`, why: ['Voter 1’s own ranking.', 'Correct.', 'Voter 2’s ranking.', 'Voter 3’s ranking.'] }));
+const BSTAT = neg => R`Consider two statements about Borda count:<br>I: Borda Count (ignoring ties) always produces a complete, transitive ranking for a set of alternatives.<br>II: Outcome in Borda count ${neg ? 'does not depend' : 'depends'} on the presence of alternatives that seem “irrelevant”.<br>Choose the correct alternative about these statements:`;
+PQ2('2024 T2', 232, 1, 'MCQ', Object.assign({}, vC, { cs: ['positional', 'arrow'], diff: 'Easy', type: 'mcq', ctx: BORDA_CTX, stem: BSTAT(false), opts: ['Only I is true', 'Only II is true', 'None is true', 'Both I and II are true'], ans: 3, keyNote: 'Text-layer question; key = green tick.',
+  sol: R`<p>I: scores are numbers, and numbers can always be ordered — complete and transitive. ✓</p><p>II: Borda violates IIA — removing or adding a “loser” can reorder the others (try deleting A in this very profile: B, C and D all tie at 3). ✓</p>`, why: ['II is also true.', 'I is also true.', 'Both are true.', 'Correct.'] }));
+PQ2('2024 T3', 319, 1, 'MCQ', Object.assign({}, vC, { cs: ['positional', 'arrow'], diff: 'Moderate', type: 'mcq', stem: BSTAT(true), opts: ['Only I is true', 'Only II is true', 'None is true', 'Both are true'], ans: 0, keyNote: 'Text-layer question; key = green tick.',
+  sol: R`<p>Same statements as 2024 T2 Q232 with II <b>negated</b>. I ✓. II ✗ — Borda <em>does</em> depend on irrelevant alternatives.</p>`, trap: R`<p>Memorising “both true” from the 2024 T2 paper — read the verb in II.</p>`, why: ['Correct.', 'II is false.', 'I is true.', 'II is false.'] }));
+
+/* ---------- Week 8 variations ---------- */
+const casIds = fam2(q => q.cs[0] === 'cascade');
+VQ({ id: 'V2-cas-53', week: 8, cs: ['cascade'], diff: 'Difficult', cat: 'Information cascades', type: 'num', ctx: R`<p>Variation (NEW): urns 5 blue + 3 red or 5 red + 3 blue, equal priors. Four students draw (Blue, Red, Red, Blue).</p>`, stem: R`Total probability of this sequence? (decimal)`, ans: (() => { const u = urnSeq(5, 3, ['B', 'R', 'R', 'B']); return u.tot[0] / u.tot[1]; })(), tol: 0.0005, ansText: (() => FR(...urnSeq(5, 3, ['B', 'R', 'R', 'B']).tot))(),
+  sol: R`<p>Two blue and two red under either urn: $P(\cdot\mid U_B)=P(\cdot\mid U_R)=\left(\frac58\right)^2\left(\frac38\right)^2=\frac{225}{4096}$. Total $=\frac{225}{4096}\approx0.0549$, and the posterior is back to ½ — balanced evidence cancels.</p>` }, casIds.filter(id => /-(22[6-8]|31[89]|320|29[7-9]|13[5-7]|2[678])$/.test(id)));
+VQ({ id: 'V2-cas-post4', week: 8, cs: ['cascade'], diff: 'Difficult', cat: 'Information cascades', type: 'mcq', ctx: R`<p>Variation (NEW): urns 4 blue + 2 red or 4 red + 2 blue, equal priors. Sequence (Red, Blue, Red, Red).</p>`, stem: R`Posterior probability that the urn is red-majority?`, opts: ['2/3', '4/5', '8/9', '16/17'], ans: 1,
+  sol: (() => { const u = urnSeq(4, 2, ['R', 'B', 'R', 'R']); return R`<p>Net two more reds than blues ⇒ likelihood ratio $2^2=4$. Directly: $P(\cdot\mid U_R)=${FR(...u.pR)}$, $P(\cdot\mid U_B)=${FR(...u.pB)}$, posterior $=${FR(...u.postR)}$.</p><p><b>Shortcut</b>: with symmetric urns, posterior odds = (k/m)^(#red − #blue).</p>`; })() }, casIds.filter(id => /-(229|321|300|138|29|224|316|296|134|25)$/.test(id)));
+VQ({ id: 'V2-cas-start', week: 8, cs: ['cascade'], diff: 'Difficult', cat: 'Information cascades', type: 'mcq', ctx: R`<p>Variation (NEW): urns 4 blue + 2 red or 4 red + 2 blue. Students 1 and 2 both announced “red” (each following her own ball). Student 3 draws <b>blue</b>.</p>`, stem: R`What does student 3 announce, and what does student 4 learn from it?`, opts: ['Blue; student 4 learns her ball was blue', 'Red; student 4 learns nothing about her ball', 'Red; student 4 learns her ball was blue', 'Blue or red with probability ½ each'], ans: 1,
+  sol: (() => { const u = urnSeq(4, 2, ['R', 'R', 'B']); return R`<p>Posterior red $=${FR(...u.postR)}>\frac12$ ⇒ “red”. She would also say red with a red ball, so the announcement is uninformative — a cascade has begun after just two signals.</p>`; })(), why: ['Posterior is still 2/3 red.', 'Correct.', 'Her announcement does not depend on her ball.', 'There is no tie (2/3 vs 1/3).'] }, casIds.filter(id => /-(223|225|315|317|295|133|24)$/.test(id)));
+VQ({ id: 'V2-plur-runoff', week: 8, cs: ['positional'], diff: 'Difficult', cat: 'Social choice', type: 'mcq', ctx: R`<p>Variation (NEW): the 2024 T2 sweets table.</p>${SWEETS}`, stem: R`Use plurality with a runoff: the top two by first choices face each other; each other ballot transfers to whichever finalist it ranks higher (ballots listing neither are exhausted). Who wins?`, opts: ['B', 'M', 'G', 'Tie'], ans: 1,
+  sol: R`<p>Finalists B (119) and M (92). G ballots: 44 G≻M≻B → M; 14 G≻B≻M → B; 20 G-only → exhausted. M = 92 + 44 = <b>136</b>, B = 119 + 14 = 133. <b>M wins</b> — a different rule, a different winner from the same ballots.</p>`, why: ['B leads only on first choices.', 'Correct.', 'G is eliminated.', '136 vs 133.'] }, fam2(q => q.id === 'Q2-2024T2-230'));
+VQ({ id: 'V2-borda-iia', week: 8, cs: ['positional', 'arrow'], diff: 'Difficult', cat: 'Social choice', type: 'mcq', ctx: R`<p>Variation (NEW): the 2024 T2 Borda profile.</p>${BORDA_T}`, stem: R`Alternative A (ranked last by the group) withdraws. Recompute Borda (2/1/0) on B, C, D. The group ranking becomes`, opts: ['D ≻ C ≻ B (unchanged)', 'A three-way tie B = C = D', 'B ≻ C ≻ D', 'C ≻ D ≻ B'], ans: 1,
+  sol: R`<p>Without A: voter 1 B≻C≻D, voter 2 C≻D≻B, voter 3 D≻B≻C. B: 2 + 0 + 1 = 3; C: 1 + 2 + 0 = 3; D: 0 + 1 + 2 = 3. Nobody changed their view of B, C, D — yet the strict ranking D ≻ C ≻ B collapsed to a tie. That is Borda’s IIA failure (statement II of Q232).</p><p>It is in fact a Condorcet cycle: B beats C, C beats D, D beats B, each 2–1.</p>`, why: ['Removing A changes the scores.', 'Correct.', 'All scores are 3.', 'All scores are 3.'] }, fam2(q => /^Q2-2024T2-23[12]$/.test(q.id)));
+VQ({ id: 'V2-vote-stmt', week: 8, cs: ['positional', 'arrow', 'majority'], diff: 'Difficult', cat: 'Social choice', type: 'mcq', stem: R`Variation (NEW): I. Pairwise majority voting over three or more alternatives always produces a transitive group ranking. II. The Borda winner is always the Condorcet winner whenever a Condorcet winner exists.`, opts: ['Only I is true', 'Only II is true', 'None is true', 'Both are true'], ans: 2,
+  sol: R`<p>I ✗ — the Condorcet cycle. II ✗ — 3 voters A≻B≻C and 2 voters B≻C≻A: A is the Condorcet winner (3–2 over B and over C), but Borda gives A 6, B 7, C 2 ⇒ B.</p>`, why: ['I false (cycles).', 'II false (counter-example).', 'Correct.', 'Both false.'] }, fam2(q => /^Q2-(2024T2-232|2024T3-319)$/.test(q.id)));
 
 /* ===================== REFERENCE MODULES ===================== */
 const G = (term, week, rel, def, intu, key) => ({ term, week, rel, def, intu, key: !!key });

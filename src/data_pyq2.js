@@ -156,3 +156,63 @@ PQ2('2025 T2', 122, 1, 'MCQ', Object.assign({}, thC, { diff: 'Easy', stem: 'Unde
 VQ({ id: 'V2-bos-quarter', week: 6, cs: ['bne'], diff: 'Difficult', cat: 'Bayesian games', type: 'num', stem: R`Variation (NEW): 3/1 BoS (meet/avoid tables as in 2024), but P(meet) = 1/5. Value of $c$ − value of $r$?`, ans: 2.2, sol: R`<p>$c=3\times\frac45=2.4$; $r=1\times\frac15=0.2$; difference 2.2.</p>` }, fam2(q => q.cs[0] === 'bne' && q.type === 'num'));
 VQ({ id: 'V2-bos-flip', week: 6, cs: ['bne'], diff: 'Advanced', cat: 'Bayesian games', type: 'mcq', stem: R`Variation (NEW): BoS where P1 gets 1 at B–B and 4 at S–S (both tables), P(meet) = 0.8. BNE?`, opts: ['(B,(B,S))', '(S,(S,B))', 'Both', 'Neither'], ans: 2, sol: R`<p>Guess B: (B,S); $b=0.8$, $q=0.2\times4=0.8$ — tie ⇒ B weakly best ⇒ BNE. Guess S: (S,B); $c=0.2$, $r=0.8\times4=3.2$ ⇒ S ✓ ⇒ BNE. Both.</p>`, why: ['Also (S,(S,B)).', 'Also (B,(B,S)) (tie).', 'Correct.', 'Both work.'] }, fam2(q => q.cs[0] === 'bne' && q.type === 'mcq'));
 VQ({ id: 'V2-theta', week: 6, cs: ['bne'], diff: 'Difficult', cat: 'Bayesian games', type: 'mcq', stem: R`Variation (NEW): the 2025-T2 θ game but Pr(θ=0) = 3/4. Pure BNE for player 1?`, opts: ['U', 'D', 'Both U and D', 'None'], ans: 3, sol: R`<p>θ1 always L. Guess U ⇒ θ0 R: U ⇒ $\frac34(-1)+\frac14(1)=-\frac12$, D ⇒ $\frac34(1)+\frac14(-1)=\frac12$ ⇒ switch ✗. Guess D ⇒ θ0 L: U ⇒ 1, D ⇒ −1 ⇒ switch ✗. No pure BNE (only mixed).</p>`, why: ['P1 would switch to D.', 'P1 would switch to U.', 'Neither works.', 'Correct.'] }, fam2(q => q.ctx === TH_CTX));
+
+/* ---------- Week 7: Gale–Shapley blocks (every key re-computed by gsRun; a mismatch throws) ---------- */
+const MEN4 = ['a', 'b', 'c', 'd'], WOM4 = ['A', 'B', 'C', 'D'];
+const GS_T = {
+  t24: { men: MEN4, women: WOM4, W: [[1, 2, 4, 2], [2, 4, 2, 1], [3, 1, 1, 3], [4, 3, 3, 4]], M: [[4, 2, 1, 3], [2, 1, 3, 4], [3, 1, 4, 2], [2, 4, 1, 3]] },
+  t26: { men: MEN4, women: WOM4, W: [[2, 2, 4, 1], [4, 1, 2, 2], [1, 3, 1, 4], [3, 4, 3, 3]], M: [[3, 1, 4, 2], [1, 3, 2, 4], [1, 2, 3, 4], [2, 4, 1, 3]] },
+  t25b: { men: ['a', 'b', 'c'], women: ['A', 'B', 'C', 'D', 'E'], W: [[1, 2, 1, 2, 1], [3, 3, 2, 1, 2], [2, 1, 3, 3, 3]], M: [[5, 1, 2, 3, 4], [4, 1, 2, 5, 3], [5, 4, 1, 3, 2]] },
+  t24c: { men: MEN4, women: ['A', 'B', 'C'], W: [[1, 1, 0], [2, 0, 1], [3, 2, 3], [4, 0, 2]], M: [[0, 0, 1], [3, 1, 2], [2, 1, 0], [2, 3, 1]] }
+};
+function gsSolve(T, menPropose) {
+  const { mp, wp } = gsPrefs(T.men, T.women, T.W, T.M);
+  const res = menPropose ? gsRun(mp, wp) : gsRun(wp, mp);
+  return { mp, wp, res };
+}
+const gsCtx = (lead, T, tail) => R`<p>${lead}</p>${RTABS(T.men, T.women, T.W, T.M)}${tail ? `<p>${tail}</p>` : ''}`;
+const gsSol = (S, menPropose, who) => R`<p>Preference lists (from the tables; 0 = unacceptable):</p><div class="grid g2">${PREFLIST(S.mp, 'Men (read rows of the Men table)')}${PREFLIST(S.wp, 'Women (read columns of the Women table)')}</div>${GSTRACE(S.res, (menPropose ? 'Men' : 'Women') + ' propose — computed by the dashboard’s solver.')}<p>Final matching: ${Object.keys(menPropose ? S.wp : S.mp).map(r => `${r}–${S.res.match[r]}`).join(', ')}. So <b>${who} → ${S.res.match[who]}</b>. Blocking pairs: ${blocking(S.mp, S.wp, Object.assign({}, S.res.match)).length ? blocking(S.mp, S.wp, S.res.match).join(', ') : 'none (stable ✓)'}.</p>`;
+const gsCheck = (S, who, key, id) => { if (S.res.match[who] !== key) throw new Error(`GS key mismatch ${id}: solver ${S.res.match[who]} vs key ${key}`); };
+const gsC = { week: 7, cs: ['gale-shapley', 'matching'], cat: 'Matching', keyNote: TBL };
+/* 2024 T2 (SA 0.5) and 2025 T3 (SA 1): same tables, men propose */
+const S24 = gsSolve(GS_T.t24, true);
+[['2024 T2', 233, 0.5, '…………………', 'Find a stable matching system for the given preference structure using the Gale–Shapley algorithm, when the men propose to the women:', 'In a stable matching when men propose to women Based on the above data, answer the given subquestions.'],
+ ['2025 T3', 324, 1, '________________', 'Find a stable matching system for the following preference structure using the Gale–Shapley algorithm, when the men propose to the women:', 'In a stable matching when men propose to women, answer is case sensitive. Based on the data, answer the given subquestions']].forEach(([paper, q0, mk, blank, lead, tail]) => {
+  const ctx = gsCtx(lead, GS_T.t24, tail);
+  [['A', 'b'], ['B', 'c'], ['C', 'd'], ['D', 'a']].forEach(([w, key], i) => {
+    gsCheck(S24, w, key, paper + q0);
+    PQ2(paper, q0 + i, mk, 'SA (alphanumeric, case-sensitive)', Object.assign({}, gsC, { diff: 'Moderate', type: 'text', ctx, stem: R`${w} will be matched with ${blank}`, ans: key, sol: gsSol(S24, true, w), trap: R`<p>Typing an upper-case letter (the answer is case-sensitive), or reading the Women table along rows.</p>` }));
+  });
+});
+/* 2026 T2 MCQ 0.5 */
+const S26 = gsSolve(GS_T.t26, true);
+const CTX26 = gsCtx('Given the following preference structure, find a stable matching system using the Gale- Shapley algorithm when the men propose.', GS_T.t26, 'Based on the above data, answer the given subquestions.');
+[['A', ['a', 'c', 'd', 'b'], 1], ['B', ['b', 'c', 'a', 'd'], 2], ['C', ['b', 'd', 'c', 'a'], 0], ['D', ['a', 'd', 'b', 'c'], 1]].forEach(([w, opts, k], i) => {
+  gsCheck(S26, w, opts[k], '2026 T2 ' + (20 + i));
+  PQ2('2026 T2', 20 + i, 0.5, 'MCQ', Object.assign({}, gsC, { diff: 'Moderate', type: 'mcq', ctx: CTX26, stem: `Ms. ${w} will be paired with`, opts, ans: k, sol: gsSol(S26, true, w), why: opts.map((o, j) => j === k ? 'Correct.' : `${o} is matched elsewhere in the men-optimal stable matching.`) }));
+});
+/* 2025 T2: 5 women, 3 men, men propose */
+const S25 = gsSolve(GS_T.t25b, true);
+const CTX25 = gsCtx('Given the following preference structure, find a stable matching system using the Gale–Shapley algorithm when the men propose', GS_T.t25b, 'Based on the above data, answer the given subquestions.');
+[['A', 3], ['B', 0], ['C', 1], ['D', 3], ['E', 2]].forEach(([w, k], i) => {
+  const opts = ['a', 'b', 'c', 'None'];
+  gsCheck(S25, w, opts[k], '2025 T2 ' + (139 + i));
+  PQ2('2025 T2', 139 + i, 1, 'MCQ', Object.assign({}, gsC, { diff: k === 3 ? 'Difficult' : 'Moderate', type: 'mcq', ctx: CTX25, stem: `Ms. ${w} will be paired with`, opts, ans: k, sol: gsSol(S25, true, w), trap: R`<p>Only three men for five women: two women must be “None”.</p>`, why: opts.map((o, j) => j === k ? 'Correct.' : o === 'None' ? `${w} is matched.` : `${o} is matched to someone else.`) }));
+});
+/* 2024 T3: women propose, unacceptable partners */
+const S24c = gsSolve(GS_T.t24c, false);
+const CTX24c = gsCtx('Given the following preference structure, find a stable matching system using the Gale–Shapley algorithm, when the women propose:', GS_T.t24c, 'Based on the above data answer the given subquestions.');
+[['a', 3], ['b', 2], ['c', 1], ['d', 0]].forEach(([m, k], i) => {
+  const opts = ['A', 'B', 'C', 'None'];
+  gsCheck(S24c, m, opts[k], '2024 T3 ' + (307 + i));
+  PQ2('2024 T3', 307 + i, 1, 'MCQ', Object.assign({}, gsC, { diff: 'Difficult', type: 'mcq', ctx: CTX24c, stem: `Mr. ${m} will be paired with`, opts, ans: k, sol: gsSol(S24c, false, m), trap: R`<p>0 means “unacceptable”. A pair is possible only if <b>both</b> find each other acceptable.</p>`, why: opts.map((o, j) => j === k ? 'Correct.' : o === 'None' ? `${m} is matched.` : `${o} is not ${m}’s final partner.`) }));
+});
+
+/* ---------- Week 7 variations ---------- */
+const VT = { men: MEN4, women: WOM4, W: [[2, 1, 3, 1], [1, 3, 2, 4], [4, 2, 1, 2], [3, 4, 4, 3]], M: [[1, 2, 3, 4], [1, 3, 2, 4], [2, 1, 4, 3], [1, 4, 3, 2]] };
+const SVm = gsSolve(VT, true), SVw = gsSolve(VT, false);
+VQ({ id: 'V2-gs-flip', week: 7, cs: ['gs-optimal'], diff: 'Advanced', cat: 'Matching', type: 'text', ctx: RTABS(VT.men, VT.women, VT.W, VT.M), stem: R`Variation (NEW): same table format as the papers. Run Gale–Shapley with the WOMEN proposing. Who is man b matched with? (type the capital letter)`, ans: SVw.res.match.b, sol: gsSol(SVw, false, 'b') + R`<p>With men proposing, b gets ${SVm.res.match.b}.</p>` }, fam2(q => q.cs[0] === 'gale-shapley' && q.type === 'text'));
+VQ({ id: 'V2-gs-stable', week: 7, cs: ['matching'], diff: 'Difficult', cat: 'Matching', type: 'mcq', ctx: RTABS(GS_T.t26.men, GS_T.t26.women, GS_T.t26.W, GS_T.t26.M), stem: R`Variation (NEW): 2026-T2 tables. Is the matching {a–A, b–B, c–C, d–D} stable? If not, which pair blocks it?`, opts: (() => { const b = blocking(S26.mp, S26.wp, { a: 'A', b: 'B', c: 'C', d: 'D', A: 'a', B: 'b', C: 'c', D: 'd' }); return ['Stable', `Unstable — ${b[0] || '(none)'} blocks`, 'Unstable — (d, D) blocks', 'Unstable — (b, B) blocks']; })(), ans: blocking(S26.mp, S26.wp, { a: 'A', b: 'B', c: 'C', d: 'D', A: 'a', B: 'b', C: 'c', D: 'd' }).length ? 1 : 0, sol: R`<p>Blocking pairs of {a–A, b–B, c–C, d–D}: ${blocking(S26.mp, S26.wp, { a: 'A', b: 'B', c: 'C', d: 'D', A: 'a', B: 'b', C: 'c', D: 'd' }).join(', ') || 'none'}.</p>`, why: ['Check the blocking pairs.', 'Correct.', 'They are matched to each other already.', 'They are matched to each other already.'] }, fam2(q => q.cs[0] === 'gale-shapley' && q.paper === 'Q2 2026 T2'));
+VQ({ id: 'V2-gs-none', week: 7, cs: ['gale-shapley'], diff: 'Difficult', cat: 'Matching', type: 'mcq', ctx: RTABS(GS_T.t25b.men, GS_T.t25b.women, GS_T.t25b.W, GS_T.t25b.M), stem: R`Variation (NEW): 2025-T2 tables, but now the WOMEN propose. Which women end up unmatched?`, opts: (() => { const S = gsSolve(GS_T.t25b, false); const u = S.res.match; const none = ['A', 'B', 'C', 'D', 'E'].filter(w => u[w] === 'None').join(' and '); return [none, 'A and D', 'B and E', 'Nobody'].filter((v, i, a) => a.indexOf(v) === i).concat(['C and D']).slice(0, 4); })(), ans: 0, sol: (() => { const S = gsSolve(GS_T.t25b, false); return gsSol(S, false, 'a'); })(), why: ['Correct (computed).', 'Check the women-proposing run.', 'Check the run.', 'Only three men.'] }, fam2(q => q.paper === 'Q2 2025 T2' && q.cs[0] === 'gale-shapley'));
+const S24cM = gsSolve(GS_T.t24c, true);
+VQ({ id: 'V2-gs-women', week: 7, cs: ['gs-optimal', 'gale-shapley'], diff: 'Difficult', cat: 'Matching', type: 'mcq', ctx: RTABS(GS_T.t24c.men, GS_T.t24c.women, GS_T.t24c.W, GS_T.t24c.M), stem: R`Variation (NEW): 2024-T3 tables (0 = unacceptable), but now the MEN propose. Mr. d will be paired with`, opts: ['A', 'B', 'C', 'None'], ans: ['A', 'B', 'C', 'None'].indexOf(S24cM.res.match.d), sol: gsSol(S24cM, true, 'd') + R`<p>Women-proposing gave d–A. ${S24cM.res.match.d === 'A' ? 'Same partner — compare the other men to see whether the two stable matchings differ.' : 'Different partner: the proposing side matters here.'}</p>`, why: ['A', 'B', 'C', 'None'].map(x => x === S24cM.res.match.d ? 'Correct (computed).' : 'Not the men-proposing outcome.') }, fam2(q => q.paper === 'Q2 2024 T3' && q.cs[0] === 'gale-shapley'));

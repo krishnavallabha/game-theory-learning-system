@@ -13,7 +13,7 @@ It teaches every syllabus concept from first principles, maps every past-paper q
 | Area | What you get |
 |---|---|
 | **Concepts** | 63 concepts, each taught with a 10-part framework: intuition, why it matters, formal definition, mathematics, three graded worked examples, visuals, connections, misconceptions, exam perspective and an interactive checkpoint |
-| **Past papers** | 220 previous-year questions: 86 from five Quiz 1 papers and 134 from five Quiz 2 papers (2024 T2 – 2026 T2). Each has the original wording, a verified key, a step-by-step solution, per-option analysis, traps and at least one labelled harder variation. Matching and cascade keys are recomputed by code when the page loads |
+| **Past papers** | 237 previous-year questions: 103 from six Quiz 1 papers (2024 T2 – 2026 T3, including the harder Sep 2026 pattern) and 134 from five Quiz 2 papers (2024 T2 – 2026 T2). Each has the original wording, a verified key, a step-by-step solution, per-option analysis, traps and at least one labelled harder variation. Matching and cascade keys are recomputed by code when the page loads |
 | **Practice** | MCQ, MSQ, numeric (fractions accepted) and self-graded short answers; answers stay hidden until you submit |
 | **Mock exams** | Per-week, Quiz 1, Quiz 2, full-course and *Quiz 2 Spartan* mocks (Moderate and harder, variations included) with configurable length, difficulty and question pool; score, solutions, topic-wise performance and revision advice after submission |
 | **Revision** | Leitner spaced repetition (0, 0, 1, 3, 7, 15 days), an error notebook, 167 flashcards and weekly revision sheets |
@@ -86,7 +86,7 @@ Then open http://localhost:8000.
 - [ ] Weeks 9–12
 - [ ] End-term mode: cumulative mocks and revision across all 12 weeks
 - [x] Quiz 1 / Quiz 2 scope in mocks
-- [ ] Map the Sep 2026 Quiz 1 paper items as PYQs
+- [x] Sep 2026 Quiz 1 paper mapped as PYQs (2026 T3)
 
 ## Known limitations
 

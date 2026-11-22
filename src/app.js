@@ -469,7 +469,7 @@ V.intel = () => {
   const untested = ORDER.filter(id => !P.some(q => q.cs.includes(id)));
   const tbl = (m, lab, f = k => k) => `<table class="t"><tr><th>${lab}</th><th>Items</th><th>Share</th></tr>${Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${f(k)}</td><td>${v}</td><td>${Math.round(v / P.length * 100)}%</td></tr>`).join('')}</table>`;
   setTimeout(() => typeset($('#main')));
-  return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Examination intelligence</h1><p class="muted">Computed live from the ${P.length} mapped PYQ items (five Quiz 1 papers + five Quiz 2 papers). Historical frequency describes the past; it does not guarantee what the next paper will ask.</p>
+  return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Examination intelligence</h1><p class="muted">Computed live from the ${P.length} mapped PYQ items (six Quiz 1 papers + five Quiz 2 papers). Historical frequency describes the past; it does not guarantee what the next paper will ask.</p>
   <h2>A · Topic frequency</h2><h3>By week</h3>${tbl(byW, 'Week', k => 'Week ' + k)}<h3>By primary concept</h3><table class="t"><tr><th>Concept</th><th>Week</th><th>Items</th><th>Marks</th></tr>${Object.entries(byC).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td><a href="#/c/${k}">${CON[k].title}</a></td><td>${topicOf[k].w}</td><td>${v}</td><td>${marks[k]}</td></tr>`).join('')}</table>
   <h3>Syllabus concepts not appearing in any supplied PYQ (${untested.length})</h3><p class="small">${untested.map(id => `<a href="#/c/${id}">${CON[id].title}</a>`).join(' · ')}</p>
   <h3>By paper</h3>${tbl(byPaper, 'Paper')}

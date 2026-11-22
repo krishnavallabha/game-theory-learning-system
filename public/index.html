@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Theory Quiz 1</title>
-<meta name="description" content="Game Theory and Strategy (ms4023) — Quiz 1 learning and exam-preparation dashboard, Weeks 1–4.">
+<title>Game Theory Quiz 1 + 2</title>
+<meta name="description" content="Game Theory and Strategy (ms4023) — Quiz 1 and Quiz 2 learning and exam-preparation dashboard, Weeks 1–8.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -164,7 +164,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']],
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
-<header id="top"><button id="menuBtn" class="iconbtn" aria-label="Open navigation">☰</button><a class="brand" href="#/" style="color:inherit;text-decoration:none">Game Theory · Quiz 1<small>Weeks 1–4</small></a><input id="search" type="search" placeholder="Search concepts, questions, glossary…" aria-label="Search"><button id="themeBtn" class="iconbtn" aria-label="Toggle light/dark theme">◐</button></header>
+<header id="top"><button id="menuBtn" class="iconbtn" aria-label="Open navigation">☰</button><a class="brand" href="#/" style="color:inherit;text-decoration:none">Game Theory · Quiz 1 + 2<small>Weeks 1–8</small></a><input id="search" type="search" placeholder="Search concepts, questions, glossary…" aria-label="Search"><button id="themeBtn" class="iconbtn" aria-label="Toggle light/dark theme">◐</button></header>
 <div id="mathBanner" class="banner">Mathematical notation could not be loaded (offline or CDN blocked). Formulas are shown as raw TeX, e.g. $u_i(a_i,a_{-i})$.</div>
 <div id="layout"><nav id="side" aria-label="Course navigation"></nav><main id="main"></main></div>
 <script>
@@ -2722,7 +2722,29 @@ const GLOSSARY = [
   G('Ultimatum game', 4, ['ef-apps'], 'Proposer offers a split; responder accepts or rejects (both get 0).', 'Take it or leave it.'),
   G('Agenda setting', 4, ['ef-apps'], 'Choosing the order of pairwise votes to influence the outcome under cyclic majorities.', 'Whoever sets the order picks the winner.'),
   G('Condorcet paradox', 4, ['ef-apps'], 'Majority preferences can be cyclic even if each voter is transitive.', 'A beats B beats C beats A.'),
-  G('Mechanism design', 1, ['game-elements'], 'Designing rules so that equilibrium play yields desired outcomes.', 'Reverse game theory.')
+  G('Mechanism design', 1, ['game-elements'], 'Designing rules so that equilibrium play yields desired outcomes.', 'Reverse game theory.'),
+  G('Stage game', 5, ['rep-finite'], 'The one-shot game that is played in every period of a repeated game.', 'One round of the tournament.', 1),
+  G('Discount factor (δ)', 5, ['discount'], 'Weight on next period’s payoff relative to today, 0 < δ < 1; a stream x every period is worth x/(1−δ).', 'How much you care about tomorrow.', 1),
+  G('Grim trigger', 5, ['grim'], 'Cooperate until anyone defects; then defect forever.', 'One betrayal ends the friendship for good.', 1),
+  G('Tit-for-tat', 5, ['tft-folk'], 'Cooperate first; afterwards copy the opponent’s last move.', 'Nice, retaliatory, forgiving.'),
+  G('Folk theorem', 5, ['tft-folk'], 'In infinitely repeated games with patient players, any feasible payoff above each player’s minmax can be sustained in equilibrium.', 'Patience makes almost anything self-enforcing.'),
+  G('Evolutionarily stable strategy (ESS)', 5, ['ess'], 'A strategy that, once common, cannot be invaded by a small group of mutants: strict NE, or tie with u(s,m) > u(m,m).', 'A population habit that resists newcomers.', 1),
+  G('Bayesian game', 6, ['incomplete', 'bne'], 'A game in which players have private types drawn from a common prior.', 'You know your own card, not theirs.', 1),
+  G('Type', 6, ['incomplete'], 'A player’s private information (e.g. preferences or valuation) in a Bayesian game.', 'Who you really are, which only you know.'),
+  G('Bayesian Nash equilibrium (BNE)', 6, ['bne'], 'A strategy for every type of every player such that each type maximises expected payoff given beliefs about others’ types.', 'NE where every type plays a best response on average.', 1),
+  G('Posterior', 6, ['bayes'], 'Probability after observing evidence: P(A|E) = P(E|A)P(A)/P(E).', 'Your updated belief.', 1),
+  G('Core', 6, ['coop-core'], 'Allocations that no coalition can improve upon by acting alone.', 'Nobody can walk away with a better deal.'),
+  G('Coopetition', 6, ['coopetition'], 'Firms cooperating to grow the pie while competing to divide it.', 'Partners and rivals at once.'),
+  G('Stable matching', 7, ['matching'], 'A matching with no blocking pair (no man and woman who both prefer each other to their partners).', 'No couple wants to elope.', 1),
+  G('Blocking pair', 7, ['matching'], 'A pair who are not matched to each other but each prefers the other to their current partner (or to being single).', 'The reason a matching falls apart.', 1),
+  G('Deferred acceptance (Gale–Shapley)', 7, ['gale-shapley'], 'Proposers propose in preference order; receivers hold their best offer so far and reject the rest; repeat until no rejections.', '“Maybe” until something better comes along.', 1),
+  G('Proposer-optimal', 7, ['gs-optimal'], 'The proposing side gets its best partner among all stable matchings; the receiving side gets its worst.', 'It pays to propose.', 1),
+  G('Information cascade', 8, ['cascade'], 'A situation where people rationally ignore their own private signal and follow the public history of actions.', 'Two blues in a row and everyone says blue.', 1),
+  G('Condorcet winner', 8, ['majority'], 'An alternative that beats every other alternative in a pairwise majority vote.', 'The head-to-head champion (may not exist).'),
+  G('Borda count', 8, ['positional'], 'With K alternatives, a voter’s 1st choice gets K−1 points, 2nd K−2, …, last 0; highest total wins.', 'Points for every rank, not just the top.', 1),
+  G('Independence of irrelevant alternatives (IIA)', 8, ['positional', 'arrow'], 'The group’s ranking of x vs y depends only on individuals’ rankings of x vs y.', 'A loser’s entry should not flip the winners.', 1),
+  G('Arrow’s impossibility theorem', 8, ['arrow'], 'With ≥ 3 alternatives, any rule satisfying unanimity and IIA is a dictatorship.', 'No perfect voting rule.', 1),
+  G('Condorcet jury theorem', 8, ['jury'], 'If each voter is independently right with probability q > ½, majority accuracy → 1 as the number of voters grows.', 'Many noisy clues add up — if independent.')
 ];
 
 const F = (name, week, cs, tex, sym, cond, note, ex, key) => ({ name, week, cs, tex, sym, cond, note, ex, key: !!key });
@@ -2747,7 +2769,17 @@ const FORMULAS = [
   F('4×2 continuum condition', 3, ['nbr'], R`$$3p+r=1,\quad q^*=\tfrac23$$`, '$p=\\Pr(A)$, $r=\\Pr(C)$.', 'Lecture 4×2 game.', 'B is NBR (dominated by ¾A+¼D).', ''),
   F('Number of pure strategies (tree)', 4, ['ef-strategy'], R`$$|S_i|=\prod_{I\in\mathcal H_i}|A(I)|$$`, R`$\mathcal H_i$ = player $i$’s information sets.`, 'Extensive-form games.', 'Include unreached information sets.', 'PYQ P1: 2×2 = 4.', 1),
   F('Subgames in perfect information', 4, ['subgame'], R`$$\#\text{subgames}=\#\text{decision nodes}$$`, '', 'Perfect information only.', 'Includes the whole game.', 'PYQ tree: 3.', 1),
-  F('Stackelberg', 4, ['ef-apps'], R`$$q_1=\frac{a-c}{2},\ q_2=\frac{a-c}{4},\ \pi_1=\frac{(a-c)^2}{8}$$`, '$P=a-Q$, cost $c$.', 'Leader commits first.', 'Follower π = (a−c)²/16.', 'a=12: 6 and 3.')
+  F('Stackelberg', 4, ['ef-apps'], R`$$q_1=\frac{a-c}{2},\ q_2=\frac{a-c}{4},\ \pi_1=\frac{(a-c)^2}{8}$$`, '$P=a-Q$, cost $c$.', 'Leader commits first.', 'Follower π = (a−c)²/16.', 'a=12: 6 and 3.'),
+  F('Present value of a constant stream', 5, ['discount'], R`$$x+\delta x+\delta^2x+\dots=\frac{x}{1-\delta}$$`, '$\\delta$ discount factor.', 'Infinite horizon, $0<\\delta<1$.', 'Probability of continuation acts like δ.', 'x = 2, δ = 0.5: 4.', 1),
+  F('Grim-trigger threshold', 5, ['grim'], R`$$\frac{R}{1-\delta}\ge T+\frac{\delta P}{1-\delta}\iff\delta\ge\frac{T-R}{T-P}$$`, 'T temptation, R reward, P punishment.', 'PD with grim trigger.', 'Check the deviation once; the rest is punishment.', 'T=3, R=2, P=1: δ ≥ ½.', 1),
+  F('ESS test', 5, ['ess'], R`$$u(s,s)>u(m,s)\ \text{or}\ [u(s,s)=u(m,s)\ \text{and}\ u(s,m)>u(m,m)]$$`, 's incumbent, m mutant.', 'Symmetric 2-player game.', 'Strict NE ⇒ ESS.', 'Slow/Fast: both strict NE ⇒ both ESS.', 1),
+  F('Hawk–Dove mixed ESS', 5, ['hawk-dove'], R`$$p^*=\frac{V}{C}\quad(C>V)$$`, 'V prize, C fight cost.', 'C > V.', 'If V ≥ C, Hawk is the ESS.', 'V=2, C=6: 1/3 hawks.'),
+  F('Bayes’ rule', 6, ['bayes'], R`$$P(A\mid E)=\frac{P(E\mid A)P(A)}{P(E\mid A)P(A)+P(E\mid A^c)P(A^c)}$$`, 'Prior P(A), likelihood P(E|A).', 'Any update.', 'Equal priors cancel.', 'Urn 2:1, one blue: 2/3.', 1),
+  F('Expected payoff over types', 6, ['bne'], R`$$EU_i(a_i)=\sum_{t}\pi(t)\,u_i(a_i,s_{-i}(t))$$`, 'π type probabilities.', 'Bayesian games.', 'Compute row by row, type by type.', 'BoS meet/avoid with π: a, π·a, (1−π)·a.', 1),
+  F('Cascade posterior (symmetric urns)', 8, ['cascade'], R`$$\frac{P(U_R\mid\cdot)}{P(U_B\mid\cdot)}=\left(\frac{k}{m}\right)^{\#\text{red}-\#\text{blue}}$$`, 'k majority, m minority balls.', 'Equal priors, draws with replacement.', 'Only the net count matters.', '4:2, (R,R,B): odds 2 ⇒ 2/3.', 1),
+  F('Sequence total probability', 8, ['cascade'], R`$$P(\text{seq})=\tfrac12P(\text{seq}\mid U_B)+\tfrac12P(\text{seq}\mid U_R)$$`, '', 'Equal priors.', 'Do not forget the ½.', '4:2 (R,R,B): ½(2/27 + 4/27) = 1/9.', 1),
+  F('Borda score', 8, ['positional'], R`$$\text{score}(x)=\sum_{\text{voters}}(K-\text{rank}(x))$$`, 'K alternatives; rank 1 = top.', 'Full rankings.', 'Constant shifts (4/3/2/1) give the same ranking.', '2024 T2: D 6, C 5, B 4, A 3.', 1),
+  F('Jury theorem, N = 3', 8, ['jury'], R`$$P=q^3+3q^2(1-q)$$`, 'q individual accuracy.', 'Independent, sincere, simultaneous.', 'Rises with N if q > ½.', 'q = 0.6: 0.648.')
 ];
 
 const COMPARISONS = [
@@ -2807,7 +2839,23 @@ const FLASHCARDS = [
     [4, 'PYQ tree: strategies of P1 and P2?', '4 (AE, AF, BE, BF) and 2.'],
     [4, 'PYQ tree (2024–25 payoffs): # pure NE and SPE?', '3; (AF, D).'],
     [4, 'PYQ tree (2026 payoffs): # pure NE and SPE?', '4; (BE, C).'],
-    [4, 'Entry game SPE?', '(E, A) — fighting is a non-credible threat.']
+    [4, 'Entry game SPE?', '(E, A) — fighting is a non-credible threat.'],
+    [5, 'Finitely repeated PD: last period?', 'Defect is dominant whatever the history; backward induction ⇒ defect always.'],
+    [5, '2026 T2 PD repeated twice after (D,D): j, l, m, r?', '7, 4, 8, 6 — add 3 to every stage payoff.'],
+    [5, 'Grim trigger in PD: condition?', 'δ ≥ (T − R)/(T − P).'],
+    [5, 'Both pure NE strict in Slow/Fast — ESS?', 'Both are ESS.'],
+    [6, 'Prior ½, signal accuracy q: posterior after one signal?', 'q.'],
+    [6, 'BNE = ?', 'A strategy for every type; each type best-responds in expectation.'],
+    [7, 'Gale–Shapley, men propose — who gains?', 'Men get their best stable partner; women their worst.'],
+    [7, 'Lecture GS example (men propose)?', 'A–d, B–c, C–b, D–a.'],
+    [7, '0 in a preference table means…', 'Unacceptable: that pair can never be matched.'],
+    [8, 'When does a cascade start (symmetric urns)?', 'When revealed signals of one colour lead by 2.'],
+    [8, 'Lecture 2:1 urn: false cascade probability?', '1/9 (first two draw the minority colour).'],
+    [8, '3:1 urns, (R,R,B): P(red-majority)?', '3/4.'],
+    [8, '4:1 urns, (B,B,R): total probability?', '2/25.'],
+    [8, '2024 T2 Borda ranking?', 'D ≻ C ≻ B ≻ A.'],
+    [8, 'Does Borda satisfy IIA?', 'No — 2024 T2 Q232 “depends” = true; 2024 T3 Q319 “does not depend” = false.'],
+    [8, 'Arrow: unanimity + IIA + ≥3 options ⇒ ?', 'Dictatorship.']
   ].map(([w, f, b], i) => ({ id: 'fq' + i, kind: 'Exam fact', week: w, front: f, back: b }))
 ];
 
@@ -2823,9 +2871,29 @@ const INTEL = R`<h2>D · Recurring traps (from the PYQ decoys)</h2><ul><li>Swapp
 <h2>F · Priority classification (based on frequency and marks in the supplied papers — not a guarantee)</h2><table class="t"><tr><th>Priority</th><th>Concepts</th></tr><tr><td><span class="tag hi">High</span></td><td>Dominance & IESDS (auction); pure NE identification; indifference principle; Braess; continuous BR/NE; trees: strategies, information sets, NE of normal form, SPE, subgames.</td></tr><tr><td><span class="tag med">Medium</span></td><td>Classic games (Hawk–Dove), Nash existence/uniqueness statements, solution-concept relations, IEWDS, Cournot/Stackelberg, bystander model, NBR.</td></tr><tr><td><span class="tag sup">Supporting</span></td><td>Decision theory, preferences, classification, cooperative games, interpretations of NE and mixing, Hotelling.</td></tr></table>
 <h2>G · Suggested study order</h2><ol><li>Week 2 dominance + NE (largest share), then the tree block (Week 4).</li><li>Mixed-strategy computations (Week 3).</li><li>Continuous games and Braess arithmetic.</li><li>Remaining Medium concepts; Supporting concepts last.</li></ol>`;
 
+Object.assign(SHEETS, {
+  5: R`<h2>Must-know</h2><ul><li>Finite repetition of a game with a unique NE: backward induction ⇒ stage NE every period (last period first).</li><li>Multiple stage NE: threats of switching to the bad NE can sustain cooperation early on.</li><li>Discounting: stream $x$ worth $x/(1-\delta)$.</li><li>Grim trigger: $\delta\ge\frac{T-R}{T-P}$. Tit-for-tat; folk theorem.</li><li>ESS: strict NE, or tie with $u(s,m)>u(m,m)$. Hawk–Dove: $p^*=V/C$ when $C>V$.</li></ul><h2>PYQ pattern</h2><ul><li>PD block every paper: unique NE (D,D); last period ⇒ Defect dominant <b>irrespective of history</b>.</li><li>2026 T2: two-period table after (D,D): j=7, l=4, m=8, r=6.</li><li>Slow/Fast ESS pair; X/Y ESS; campaign repeated game; 3×3 grim threshold.</li></ul>`,
+  6: R`<h2>Must-know</h2><ul><li>Incomplete information → types and a common prior (Harsanyi).</li><li>Bayes: posterior = likelihood × prior ÷ total.</li><li>BNE: a plan for every type; each type maximises expected payoff.</li><li>BoS with “meet/avoid” types: build each type’s expected table with weights π, 1−π; tie at the threshold π.</li><li>First-price auction: shade the bid below value.</li><li>Cooperative games: core; coopetition (grow the pie, then split it).</li></ul><h2>PYQ pattern</h2><ul><li>Every paper: Bayesian BoS block — fill expected-payoff cells (SA), then BNE MCQs.</li><li>θ game (2025 T2).</li></ul>`,
+  7: R`<h2>Must-know</h2><ul><li>Stable = no blocking pair. Always exists (Gale–Shapley).</li><li>Deferred acceptance: proposers go down their lists; receivers hold the best offer so far.</li><li>Proposer-optimal, receiver-pessimal. Truth-telling is dominant for proposers.</li><li>Unequal sides ⇒ some stay single; 0 = unacceptable.</li><li>Market design: residency match, school choice, kidney exchange.</li></ul><h2>PYQ pattern</h2><ul><li>4×4 tables, men propose (2024 T2, 2025 T3: A–b, B–c, C–d, D–a; type the lower-case letter — case-sensitive).</li><li>2025 T2: 5 women / 3 men — two women “None”.</li><li>2024 T3: women propose with unacceptable partners.</li></ul>`,
+  8: R`<h2>Must-know</h2><ul><li>Cascade conditions: sequential, private signals, only actions observed, discrete actions.</li><li>Symmetric urns: posterior odds $=(k/m)^{\#\text{maj}-\#\text{min}}$; cascade once revealed signals lead by 2.</li><li>False cascade (2:1) = 1/9; fragile to public information.</li><li>Majority cycles (Condorcet paradox); agenda setter: the option introduced last wins.</li><li>Plurality (firsts only, spoilers); Borda $K-1,\dots,0$ (complete &amp; transitive, violates IIA).</li><li>Arrow: unanimity + IIA + ≥ 3 options ⇒ dictator.</li><li>Jury theorem; broken by pivotal (strategic) and sequential voting.</li></ul><h2>PYQ answers</h2><table class="t"><tr><th>Paper</th><th>Urns</th><th>Sequence</th><th>Lik. B</th><th>Lik. R</th><th>Total</th><th>P(red-maj)</th></tr><tr><td>2024 T2, 2025 T3</td><td>3:1</td><td>R,R,B</td><td>3/64</td><td>9/64</td><td>3/32</td><td>3/4</td></tr><tr><td>2024 T3</td><td>4:1</td><td>B,B,R</td><td>16/125</td><td>4/125</td><td>2/25</td><td>1/5</td></tr><tr><td>2025 T2</td><td>4:2</td><td>B,B,R</td><td>4/27</td><td>2/27</td><td>1/9</td><td>1/3</td></tr><tr><td>2026 T2</td><td>4:2</td><td>R,R,B</td><td>2/27</td><td>4/27</td><td>1/9</td><td>2/3</td></tr></table><p>Voting: plurality B (119 thousand firsts); Borda D ≻ C ≻ B ≻ A; Borda statements — read whether II says “depends” or “does not depend”.</p>`
+});
+const INTEL_Q2 = R`<h2>H · Quiz 2 (Weeks 5–8) — recurring families</h2><p class="small muted">From the five supplied Quiz 2 papers (2024 T2 – 2026 T2). Every paper reuses the same families with new numbers.</p><table class="t"><tr><th>Family</th><th>Week</th><th>Appears in</th><th>Typical items</th></tr>
+<tr><td>Urn cascade (Bayes)</td><td>8</td><td>all five</td><td>6–7 MCQs: one-ball probability, one-ball posterior, sequence likelihoods, total, posterior</td></tr>
+<tr><td>Bayesian game (BoS meet/avoid; θ game in 2025 T2)</td><td>6</td><td>all five (BoS in four)</td><td>Fill expected-payoff cells (SA), then BNE MCQs</td></tr>
+<tr><td>Gale–Shapley 4×4</td><td>7</td><td>all five</td><td>Who is matched with whom (text or MCQ); proposer side varies</td></tr>
+<tr><td>Prisoners’ dilemma, finitely repeated</td><td>5</td><td>2024 T2, 2025 T3, 2026 T2</td><td>Unique NE; last-period dominance; two-period table (2026)</td></tr>
+<tr><td>ESS (Slow/Fast, X/Y)</td><td>5</td><td>2024 T2, 2025 T2, 2025 T3, 2026 T2</td><td>NE and ESS MCQs</td></tr>
+<tr><td>Repeated campaign / grim threshold</td><td>5</td><td>2024 T3, 2025 T2, 2026 T2</td><td>δ thresholds, discounting</td></tr>
+<tr><td>Voting (plurality, Borda, IIA)</td><td>8</td><td>2024 T2, 2024 T3</td><td>Winner, group ranking, statement pairs</td></tr></table>
+<h2>I · The Quiz 1 (Sep 2026) pattern change — what it means for Quiz 2</h2><ul><li>Sep 2026 Quiz 1: 17 items, 25 marks, <b>all MCQ</b>, built from 4 comprehension blocks — and every block was a <b>new scenario</b> (3×3 IESDS, n-firm entry 150/n − 62 with 3 pure NE, a 2-level tree with 6 subgames, differentiated Bertrand at P = 6).</li><li>New item styles: chained sub-questions (one error propagates), counting questions (“how many subgames / pure NE”), and <b>negated stems</b> (“which statement is incorrect”).</li><li>Expect the same in Quiz 2: unfamiliar urn sizes and longer sequences, a 5×5 or 3-sided matching table, a Bayesian game other than BoS, repeated games with a non-PD stage game, voting profiles you have not seen.</li><li>Response: drill the <b>method</b>, not the numbers. Use the “Quiz 2 Spartan” mock — it mixes in the harder-than-exam variations.</li></ul>
+<h2>J · Quiz 2 traps</h2><ul><li>Cascade: P(ball | urn) vs P(urn | ball); total probability without the ½.</li><li>Matching: case-sensitive text answers; reading the women’s table along the wrong axis; ignoring 0 = unacceptable.</li><li>PD: “dominant for a particular history” — history never changes last-period payoffs.</li><li>Borda: statement II flips between papers.</li><li>BNE: a strategy must name an action for <b>every</b> type.</li></ul>`;
 const NPYQ = QUESTIONS.filter(q => q.src === 'PYQ').length;
 const SOURCES_HTML = R`<h2>Inventory and processing status</h2><table class="t"><tr><th>Resource</th><th>Type / priority</th><th>Status</th></tr>
 <tr><td>q1 pyqs/ms4023_2024T2, 2024T3, 2025T2, 2025T3, 2026T2 (Quiz 1 papers)</td><td>Course material — highest priority</td><td>Fully processed. Text layer extracted; image-only stems/tables/keys read from rendered pages. ${NPYQ} game-theory items mapped. Non–game-theory sections in the same PDFs (Managerial Economics, Market Research) excluded.</td></tr>
+<tr><td>quiz 2 lecture notes and pyqs/ms4023_2024T2, 2024T3, 2025T2, 2025T3, 2026T2 (Quiz 2 papers)</td><td>Course material — highest priority</td><td>Game-theory section fully processed (Weeks 5–8). Image-only tables and fraction options read from rendered pages. Every key re-derived; matching and cascade keys are recomputed by code at load and the page refuses to load on a mismatch.</td></tr>
+<tr><td>Week 5–7 lecture notes (.docx), Week 8 lecture notes (.md)</td><td>Lecture notes</td><td>Processed; examples reused after independent verification.</td></tr>
+<tr><td>quiz 1 sep 2026 new pattern and difficulty.pdf</td><td>Latest Quiz 1 paper</td><td>Analysed for the pattern change (Examination intelligence §I). Its items are not yet mapped as PYQs.</td></tr>
+<tr><td>Book2_Quiz2_Preparation_Guide.pdf</td><td>Personal guide</td><td>Present in the folder; not used as a source of keys.</td></tr>
 <tr><td>gt quiz 1.pdf (personal Quiz-1 preparation guide, 70 pp.)</td><td>Personal notes</td><td>Processed; used for topic emphasis and cross-checks. Its annuity / production-theory items belong to Managerial Economics and are excluded.</td></tr>
 <tr><td>NotebookLM lecture notes — Weeks 1, 3, 4 (.docx), Week 2 (.md)</td><td>Lecture notes (cross-checked, lower priority)</td><td>Processed; examples reused only after independent verification. Disagreements listed below.</td></tr>
 <tr><td>Dixit, Skeath & Reiley, <i>Games of Strategy</i> (Ch. 2–5, 7)</td><td>Prescribed textbook</td><td>Used for definitions, classic games, continuous games and mixed strategies. Chapter references are given at chapter level only (no page numbers cited).</td></tr>
@@ -2851,7 +2919,7 @@ const DISCREPANCIES_HTML = R`<h2>Discrepancies found while cross-checking</h2><t
 const QA_HTML = R`<h2>Implemented</h2><ul><li>Single self-contained HTML file; all CSS/JS embedded; no backend. Progress persists in <code>localStorage</code> (key <code>gtdash.v1</code>); reset with confirmation.</li><li>${CONCEPTS.length} concepts, each with the 10-part framework (intuition, why it matters, formal definition, mathematics, three graded worked examples, visual where meaningful, connections, misconceptions, exam perspective, interactive checkpoint).</li><li>${NPYQ} PYQ items mapped under their concepts with original wording, type, marks, key status, step-by-step solution, per-option analysis, traps and a labelled variation; searchable repository with week / concept / difficulty / category / paper filters.</li><li>Question engine: MCQ, MSQ, numeric (fractions accepted, tolerance), self-graded short answer; answers hidden until submission; retry.</li><li>Mocks (per week and cumulative), configurable count/difficulty/pool; score, solutions, topic performance, weaknesses and recommendations after submission.</li><li>Error notebook, Leitner spaced repetition (boxes due after 0, 0, 1, 3, 7, 15 days), revision mode, flashcards, glossary, formula and comparison handbooks, worked-problem library, weekly revision sheets, exam intelligence computed live.</li><li>Light/dark themes; responsive layout; MathJax 3 with a visible fallback notice if it cannot load (raw TeX remains readable).</li></ul>
 <h2>Limitations (stated explicitly)</h2><ul><li>MathJax and Google Fonts load from CDNs; offline, formulas show as raw TeX and system fonts are used.</li><li>Mocks sample items one by one, round-robin across concepts; past-paper comprehension blocks are not kept together (each item shows its shared passage).</li><li>Short-answer items are self-assessed (no automatic grading of free text).</li><li>Error-notebook entries for MCQs infer the misconception from the chosen option’s explanation; they cannot read your reasoning.</li><li>Textbook references are chapter-level; no page numbers are cited.</li><li>Some PYQ stems were images; transcriptions are faithful but may differ in typography from the original.</li><li>2025 T3 Q108 is absent from the supplied file and is not included.</li></ul>`;
 
-/* ===== Game Theory Quiz 1 Dashboard — application engine ===== */
+/* ===== Game Theory Quiz 1 + Quiz 2 Dashboard — application engine ===== */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -3027,7 +3095,7 @@ function mountQ(container, q, opts = {}) {
 /* ---------- sidebar ---------- */
 function sideHTML() {
   let h = `<div class="grp">Dashboard</div><a class="nav" href="#/">Home</a>`;
-  h += `<div class="grp">Syllabus (Weeks 1–4)</div>`;
+  h += `<div class="grp">Syllabus (Weeks 1–8)</div>`;
   WEEKS.forEach(w => {
     h += `<details ${location.hash.includes('/week/' + w.n) || (location.hash.startsWith('#/c/') && topicOf[location.hash.slice(4)] && topicOf[location.hash.slice(4)].w === w.n) ? 'open' : ''}><summary>Week ${w.n} · ${w.short}</summary>`;
     h += `<a class="nav" style="padding-left:34px" href="#/week/${w.n}">Week ${w.n} overview</a>`;
@@ -3060,7 +3128,7 @@ function recommend() {
   const next = ORDER.find(id => !S.studied[id]); if (next) return `<b>Continue the syllabus:</b> <a href="#/c/${next}">${CON[next].title}</a> (Week ${topicOf[next].w}, ${CON[next].pri} priority).`;
   const weak = ORDER.map(id => [id, conceptStats(id)]).filter(x => x[1].acc !== null && !x[1].mastered).sort((a, b) => a[1].acc - b[1].acc)[0];
   if (weak) return `<b>Strengthen:</b> <a href="#/c/${weak[0]}">${CON[weak[0]].title}</a> — accuracy ${pct(weak[1].acc)}; answer its checkpoint and PYQs again.`;
-  return `<b>Exam rehearsal:</b> take the <a href="#/mock">cumulative Week 1–4 mock</a>.`;
+  return `<b>Exam rehearsal:</b> take the <a href="#/mock">Quiz 2 Spartan mock</a> (Weeks 5–8, variations included), then a cumulative Week 1–4 mock.`;
 }
 V.home = () => {
   const total = ORDER.length, studied = ORDER.filter(id => S.studied[id]).length, mastered = ORDER.filter(id => conceptStats(id).mastered).length;
@@ -3069,7 +3137,7 @@ V.home = () => {
   const allAtt = QUESTIONS.filter(q => S.att[q.id] && autoGradable(q)); const allAcc = allAtt.length ? allAtt.filter(q => S.att[q.id].last.ok).length / allAtt.length : null;
   const mk = S.mocks; const lastMock = mk[mk.length - 1]; const best = mk.length ? Math.max(...mk.map(m => m.pct)) : null;
   const weak = ORDER.map(id => [id, conceptStats(id)]).filter(x => x[1].done >= 2 && x[1].acc < 0.8).sort((a, b) => a[1].acc - b[1].acc).slice(0, 5);
-  let h = `<div class="wide"><div class="crumb">Game Theory &amp; Strategy · Quiz 1 preparation</div><h1>Weeks 1–4 learning &amp; exam dashboard</h1>
+  let h = `<div class="wide"><div class="crumb">Game Theory &amp; Strategy · Quiz 1 + Quiz 2 preparation</div><h1>Weeks 1–8 learning &amp; exam dashboard</h1>
   <p class="muted" style="margin-top:0">Built from your notes, the lecture notes, the prescribed textbook and ${pyqs.length} original quiz questions from five past papers (2024 T2 – 2026 T2). Every past-paper question sits under the concept it tests.</p>
   <div class="panel" style="border-color:var(--acc)">${recommend()}</div>
   <div class="grid g4">
@@ -3172,17 +3240,17 @@ V.practice = () => filterView('practice');
 V.mock = () => {
   const P = qParams();
   let h = `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Mock examinations</h1>
-  <p class="muted">Five preset mocks use past-paper item types (MCQ/MSQ/numeric), sampled round-robin across concepts; items that share a passage show it with each item, but are not grouped into blocks. You can change scope, difficulty and length. Answers are hidden until you submit. Self-graded short answers are excluded because they cannot be scored automatically.</p>
-  <div class="panel"><div class="row"><b>Presets:</b>${WEEKS.map(w => `<button class="btn ghost sm" data-pre="${w.n}">Week ${w.n} mock</button>`).join('')}<button class="btn ghost sm" data-pre="all">Cumulative Weeks 1–4</button></div>
+  <p class="muted">Preset mocks use past-paper item types (MCQ/MSQ/numeric), sampled round-robin across concepts; items that share a passage show it with each item, but are not grouped into blocks. You can change scope, difficulty and length. Answers are hidden until you submit. Self-graded short answers are excluded because they cannot be scored automatically.</p>
+  <div class="panel"><div class="row"><b>Presets:</b>${WEEKS.map(w => `<button class="btn ghost sm" data-pre="${w.n}">Week ${w.n} mock</button>`).join('')}<button class="btn ghost sm" data-pre="q1">Quiz 1 · Weeks 1–4</button><button class="btn ghost sm" data-pre="q2">Quiz 2 · Weeks 5–8</button><button class="btn sm" data-pre="q2s">Quiz 2 Spartan (harder)</button><button class="btn ghost sm" data-pre="all">Full course 1–8</button></div><p class="small muted">Spartan = Weeks 5–8, Moderate and harder only, harder-than-exam variations allowed, 20 items. Every press draws a fresh paper.</p>
   <div class="row small" style="margin-top:10px">
-   <label>Scope <select id="mScope"><option value="all">Weeks 1–4</option>${WEEKS.map(w => `<option value="${w.n}" ${P.w == w.n ? 'selected' : ''}>Week ${w.n}</option>`).join('')}</select></label>
+   <label>Scope <select id="mScope"><option value="q1">Weeks 1–4 (Quiz 1)</option><option value="q2">Weeks 5–8 (Quiz 2)</option><option value="all">Weeks 1–8</option>${WEEKS.map(w => `<option value="${w.n}" ${P.w == w.n ? 'selected' : ''}>Week ${w.n}</option>`).join('')}</select></label>
    <label>Questions <input id="mN" type="number" min="3" max="60" value="15" style="width:70px"></label>
-   <label>Difficulty <select id="mD"><option value="mix">Mixed (exam-like)</option><option value="em">Easy + Moderate</option><option value="md">Moderate + Difficult</option><option value="da">Difficult + Advanced</option></select></label>
-   <label>Pool <select id="mP"><option value="all">PYQs + new practice</option><option value="pyq">PYQs only</option><option value="new">New practice only</option></select></label>
+   <label>Difficulty <select id="mD"><option value="mix">Mixed (exam-like)</option><option value="em">Easy + Moderate</option><option value="md">Moderate + Difficult</option><option value="da">Difficult + Advanced</option><option value="mh">Moderate and harder (Spartan)</option></select></label>
+   <label>Pool <select id="mP"><option value="all">PYQs + new practice</option><option value="pyq">PYQs only</option><option value="new">New practice only</option><option value="spartan">Spartan: PYQs + new + variations</option></select></label>
    <button class="btn" id="mGo">Start mock</button></div></div><div id="mockArea"></div></div>`;
   setTimeout(() => {
     if (P.w) $('#mScope').value = P.w;
-    $$('[data-pre]').forEach(b => b.onclick = () => { $('#mScope').value = b.dataset.pre; $('#mN').value = b.dataset.pre === 'all' ? 25 : 15; $('#mD').value = 'mix'; $('#mP').value = 'all'; startMock(); });
+    $$('[data-pre]').forEach(b => b.onclick = () => { const p = b.dataset.pre, sp = p === 'q2s'; $('#mScope').value = sp ? 'q2' : p; $('#mN').value = sp ? 20 : /^(all|q1|q2)$/.test(p) ? 25 : 15; $('#mD').value = sp ? 'mh' : 'mix'; $('#mP').value = sp ? 'spartan' : 'all'; startMock(); });
     $('#mGo').onclick = startMock;
   });
   return h;
@@ -3190,8 +3258,9 @@ V.mock = () => {
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startMock() {
   const scope = $('#mScope').value, n = Math.max(3, Math.min(60, +$('#mN').value || 15)), d = $('#mD').value, pool = $('#mP').value;
-  const okD = { mix: () => true, em: q => ['Easy', 'Moderate'].includes(q.diff), md: q => ['Moderate', 'Difficult'].includes(q.diff), da: q => ['Difficult', 'Advanced'].includes(q.diff) }[d];
-  let cand = QUESTIONS.filter(q => autoGradable(q) && q.src !== 'VAR' && (scope === 'all' || q.week == scope) && okD(q) && (pool === 'all' || (pool === 'pyq' ? q.src === 'PYQ' : q.src !== 'PYQ')));
+  const inScope = q => scope === 'all' || (scope === 'q1' ? q.week <= 4 : scope === 'q2' ? q.week >= 5 : q.week == scope);
+  const okD = { mix: () => true, em: q => ['Easy', 'Moderate'].includes(q.diff), md: q => ['Moderate', 'Difficult'].includes(q.diff), mh: q => q.diff !== 'Easy', da: q => ['Difficult', 'Advanced'].includes(q.diff) }[d];
+  let cand = QUESTIONS.filter(q => autoGradable(q) && (q.src !== 'VAR' || pool === 'spartan') && inScope(q) && okD(q) && (pool === 'all' || pool === 'spartan' || (pool === 'pyq' ? q.src === 'PYQ' : q.src !== 'PYQ')));
   // de-duplicate identical repeated PYQs (same stem+context) so a mock doesn't ask the same item twice
   const seen = new Set(); cand = shuffle(cand).filter(q => { const k = strip(q.ctx || '').slice(0, 60) + strip(q.stem); if (seen.has(k)) return false; seen.add(k); return true; });
   // round-robin across concepts for coverage
@@ -3201,7 +3270,7 @@ function startMock() {
   pick.sort((a, b) => a.week - b.week || ORDER.indexOf(a.cs[0]) - ORDER.indexOf(b.cs[0]));
   const area = $('#mockArea'); area.innerHTML = '';
   if (!pick.length) { area.innerHTML = '<p class="fb no">No questions match these settings. Widen the difficulty or pool.</p>'; return; }
-  const scopeTxt = (scope === 'all' ? 'Weeks 1–4' : 'Week ' + scope) + ` · ${pick.length} Q · ${$('#mD').selectedOptions[0].text} · ${$('#mP').selectedOptions[0].text}`;
+  const scopeTxt = ({ all: 'Weeks 1–8', q1: 'Weeks 1–4 (Quiz 1)', q2: 'Weeks 5–8 (Quiz 2)' }[scope] || 'Week ' + scope) + ` · ${pick.length} Q · ${$('#mD').selectedOptions[0].text} · ${$('#mP').selectedOptions[0].text}`;
   area.innerHTML = `<div class="panel row"><b>${scopeTxt}</b>${pick.length < n ? `<span class="small muted">(only ${pick.length} matching questions available)</span>` : ''}<span id="mTimer" class="small muted" style="margin-left:auto"></span></div><div id="mQs"></div><button class="btn" id="mSubmit">Submit mock</button>`;
   const t0 = Date.now(); const tm = setInterval(() => { const el = $('#mTimer'); if (!el) return clearInterval(tm); const s = Math.floor((Date.now() - t0) / 1000); el.textContent = `Elapsed ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
   const handles = pick.map((q, i) => { const d = document.createElement('div'); d.innerHTML = `<div class="small muted" style="margin-top:14px">Question ${i + 1} of ${pick.length}</div>`; $('#mQs').appendChild(d); return [q, mountQ(d, q, { mode: 'mock' })]; });
@@ -3294,7 +3363,7 @@ V.cards = () => {
 };
 function formulaHTML(f) { return `<div class="panel"><div class="row"><b>${f.name}</b><span class="tag">W${f.week}</span>${(f.cs || []).map(c => CON[c] ? `<a class="small" href="#/c/${c}">${CON[c].title}</a>` : '').join(' ')}</div><div style="margin:6px 0">${f.tex}</div><div class="small"><b>Symbols:</b> ${f.sym}</div><div class="small"><b>Applies when:</b> ${f.cond}</div>${f.note ? `<div class="small"><b>Note:</b> ${f.note}</div>` : ''}${f.ex ? `<div class="small"><b>Example:</b> ${f.ex}</div>` : ''}</div>`; }
 function compareHTML(c) { return `<div class="panel"><h3 style="margin-top:0">${c.title}</h3><table class="t"><tr><th></th><th>${c.a}</th><th>${c.b}</th></tr>${c.rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>${c.tip ? `<div class="small"><b>Exam tip:</b> ${c.tip}</div>` : ''}</div>`; }
-V.formulas = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Formula &amp; notation handbook</h1><p class="muted">Every formula used in Weeks 1–4, with symbols, conditions of applicability and an example.</p>${WEEKS.map(w => `<h2>Week ${w.n}</h2>` + FORMULAS.filter(f => f.week === w.n).map(formulaHTML).join('')).join('')}</div>`; };
+V.formulas = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Formula &amp; notation handbook</h1><p class="muted">Every formula used in Weeks 1–8, with symbols, conditions of applicability and an example.</p>${WEEKS.map(w => `<h2>Week ${w.n}</h2>` + FORMULAS.filter(f => f.week === w.n).map(formulaHTML).join('')).join('')}</div>`; };
 V.compare = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Concept comparison handbook</h1><p class="muted">Side-by-side contrasts of the pairs that past papers and students most often confuse.</p>${COMPARISONS.map(compareHTML).join('')}</div>`; };
 V.glossary = () => {
   setTimeout(() => {
@@ -3321,13 +3390,13 @@ V.intel = () => {
   const untested = ORDER.filter(id => !P.some(q => q.cs.includes(id)));
   const tbl = (m, lab, f = k => k) => `<table class="t"><tr><th>${lab}</th><th>Items</th><th>Share</th></tr>${Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${f(k)}</td><td>${v}</td><td>${Math.round(v / P.length * 100)}%</td></tr>`).join('')}</table>`;
   setTimeout(() => typeset($('#main')));
-  return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Examination intelligence</h1><p class="muted">Computed live from the ${P.length} mapped PYQ items (five papers). Historical frequency describes the past; it does not guarantee what the next paper will ask.</p>
+  return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Examination intelligence</h1><p class="muted">Computed live from the ${P.length} mapped PYQ items (five Quiz 1 papers + five Quiz 2 papers). Historical frequency describes the past; it does not guarantee what the next paper will ask.</p>
   <h2>A · Topic frequency</h2><h3>By week</h3>${tbl(byW, 'Week', k => 'Week ' + k)}<h3>By primary concept</h3><table class="t"><tr><th>Concept</th><th>Week</th><th>Items</th><th>Marks</th></tr>${Object.entries(byC).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td><a href="#/c/${k}">${CON[k].title}</a></td><td>${topicOf[k].w}</td><td>${v}</td><td>${marks[k]}</td></tr>`).join('')}</table>
   <h3>Syllabus concepts not appearing in any supplied PYQ (${untested.length})</h3><p class="small">${untested.map(id => `<a href="#/c/${id}">${CON[id].title}</a>`).join(' · ')}</p>
   <h3>By paper</h3>${tbl(byPaper, 'Paper')}
   <h2>B · Question structure</h2>${tbl(byCat, 'Category')}
   <h2>C · Difficulty</h2>${tbl(byD, 'Difficulty')}
-  ${INTEL}</div>`;
+  ${INTEL}${INTEL_Q2}</div>`;
 };
 V.sources = () => { setTimeout(() => typeset($('#main'))); return `<div class="wide"><div class="crumb"><a href="#/">Home</a></div><h1>Sources &amp; coverage</h1>${SOURCES_HTML}<h2>Source coverage matrix</h2><p class="small muted">✓ = covered; blank = not covered. PYQ column counts mapped items (primary or secondary).</p><table class="t"><tr><th>Concept</th><th>Wk</th><th>Personal notes (Quiz-1 guide)</th><th>Textbook (Dixit, Skeath &amp; Reiley)</th><th>Lecture notes (NotebookLM)</th><th>PYQs</th></tr>${ORDER.map(id => { const c = CON[id]; const n = QUESTIONS.filter(q => q.src === 'PYQ' && q.cs.includes(id)).length; return `<tr><td><a href="#/c/${id}">${c.title}</a></td><td>${c.week}</td><td>${c.src.notes || ''}</td><td>${c.src.text || ''}</td><td>${c.src.lec || ''}</td><td>${n || ''}</td></tr>`; }).join('')}</table>${DISCREPANCIES_HTML}</div>`; };
 V.qa = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Quality assurance report</h1>${QA_HTML}</div>`; };

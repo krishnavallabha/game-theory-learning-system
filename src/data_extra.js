@@ -77,7 +77,29 @@ const GLOSSARY = [
   G('Ultimatum game', 4, ['ef-apps'], 'Proposer offers a split; responder accepts or rejects (both get 0).', 'Take it or leave it.'),
   G('Agenda setting', 4, ['ef-apps'], 'Choosing the order of pairwise votes to influence the outcome under cyclic majorities.', 'Whoever sets the order picks the winner.'),
   G('Condorcet paradox', 4, ['ef-apps'], 'Majority preferences can be cyclic even if each voter is transitive.', 'A beats B beats C beats A.'),
-  G('Mechanism design', 1, ['game-elements'], 'Designing rules so that equilibrium play yields desired outcomes.', 'Reverse game theory.')
+  G('Mechanism design', 1, ['game-elements'], 'Designing rules so that equilibrium play yields desired outcomes.', 'Reverse game theory.'),
+  G('Stage game', 5, ['rep-finite'], 'The one-shot game that is played in every period of a repeated game.', 'One round of the tournament.', 1),
+  G('Discount factor (δ)', 5, ['discount'], 'Weight on next period’s payoff relative to today, 0 < δ < 1; a stream x every period is worth x/(1−δ).', 'How much you care about tomorrow.', 1),
+  G('Grim trigger', 5, ['grim'], 'Cooperate until anyone defects; then defect forever.', 'One betrayal ends the friendship for good.', 1),
+  G('Tit-for-tat', 5, ['tft-folk'], 'Cooperate first; afterwards copy the opponent’s last move.', 'Nice, retaliatory, forgiving.'),
+  G('Folk theorem', 5, ['tft-folk'], 'In infinitely repeated games with patient players, any feasible payoff above each player’s minmax can be sustained in equilibrium.', 'Patience makes almost anything self-enforcing.'),
+  G('Evolutionarily stable strategy (ESS)', 5, ['ess'], 'A strategy that, once common, cannot be invaded by a small group of mutants: strict NE, or tie with u(s,m) > u(m,m).', 'A population habit that resists newcomers.', 1),
+  G('Bayesian game', 6, ['incomplete', 'bne'], 'A game in which players have private types drawn from a common prior.', 'You know your own card, not theirs.', 1),
+  G('Type', 6, ['incomplete'], 'A player’s private information (e.g. preferences or valuation) in a Bayesian game.', 'Who you really are, which only you know.'),
+  G('Bayesian Nash equilibrium (BNE)', 6, ['bne'], 'A strategy for every type of every player such that each type maximises expected payoff given beliefs about others’ types.', 'NE where every type plays a best response on average.', 1),
+  G('Posterior', 6, ['bayes'], 'Probability after observing evidence: P(A|E) = P(E|A)P(A)/P(E).', 'Your updated belief.', 1),
+  G('Core', 6, ['coop-core'], 'Allocations that no coalition can improve upon by acting alone.', 'Nobody can walk away with a better deal.'),
+  G('Coopetition', 6, ['coopetition'], 'Firms cooperating to grow the pie while competing to divide it.', 'Partners and rivals at once.'),
+  G('Stable matching', 7, ['matching'], 'A matching with no blocking pair (no man and woman who both prefer each other to their partners).', 'No couple wants to elope.', 1),
+  G('Blocking pair', 7, ['matching'], 'A pair who are not matched to each other but each prefers the other to their current partner (or to being single).', 'The reason a matching falls apart.', 1),
+  G('Deferred acceptance (Gale–Shapley)', 7, ['gale-shapley'], 'Proposers propose in preference order; receivers hold their best offer so far and reject the rest; repeat until no rejections.', '“Maybe” until something better comes along.', 1),
+  G('Proposer-optimal', 7, ['gs-optimal'], 'The proposing side gets its best partner among all stable matchings; the receiving side gets its worst.', 'It pays to propose.', 1),
+  G('Information cascade', 8, ['cascade'], 'A situation where people rationally ignore their own private signal and follow the public history of actions.', 'Two blues in a row and everyone says blue.', 1),
+  G('Condorcet winner', 8, ['majority'], 'An alternative that beats every other alternative in a pairwise majority vote.', 'The head-to-head champion (may not exist).'),
+  G('Borda count', 8, ['positional'], 'With K alternatives, a voter’s 1st choice gets K−1 points, 2nd K−2, …, last 0; highest total wins.', 'Points for every rank, not just the top.', 1),
+  G('Independence of irrelevant alternatives (IIA)', 8, ['positional', 'arrow'], 'The group’s ranking of x vs y depends only on individuals’ rankings of x vs y.', 'A loser’s entry should not flip the winners.', 1),
+  G('Arrow’s impossibility theorem', 8, ['arrow'], 'With ≥ 3 alternatives, any rule satisfying unanimity and IIA is a dictatorship.', 'No perfect voting rule.', 1),
+  G('Condorcet jury theorem', 8, ['jury'], 'If each voter is independently right with probability q > ½, majority accuracy → 1 as the number of voters grows.', 'Many noisy clues add up — if independent.')
 ];
 
 const F = (name, week, cs, tex, sym, cond, note, ex, key) => ({ name, week, cs, tex, sym, cond, note, ex, key: !!key });
@@ -102,7 +124,17 @@ const FORMULAS = [
   F('4×2 continuum condition', 3, ['nbr'], R`$$3p+r=1,\quad q^*=\tfrac23$$`, '$p=\\Pr(A)$, $r=\\Pr(C)$.', 'Lecture 4×2 game.', 'B is NBR (dominated by ¾A+¼D).', ''),
   F('Number of pure strategies (tree)', 4, ['ef-strategy'], R`$$|S_i|=\prod_{I\in\mathcal H_i}|A(I)|$$`, R`$\mathcal H_i$ = player $i$’s information sets.`, 'Extensive-form games.', 'Include unreached information sets.', 'PYQ P1: 2×2 = 4.', 1),
   F('Subgames in perfect information', 4, ['subgame'], R`$$\#\text{subgames}=\#\text{decision nodes}$$`, '', 'Perfect information only.', 'Includes the whole game.', 'PYQ tree: 3.', 1),
-  F('Stackelberg', 4, ['ef-apps'], R`$$q_1=\frac{a-c}{2},\ q_2=\frac{a-c}{4},\ \pi_1=\frac{(a-c)^2}{8}$$`, '$P=a-Q$, cost $c$.', 'Leader commits first.', 'Follower π = (a−c)²/16.', 'a=12: 6 and 3.')
+  F('Stackelberg', 4, ['ef-apps'], R`$$q_1=\frac{a-c}{2},\ q_2=\frac{a-c}{4},\ \pi_1=\frac{(a-c)^2}{8}$$`, '$P=a-Q$, cost $c$.', 'Leader commits first.', 'Follower π = (a−c)²/16.', 'a=12: 6 and 3.'),
+  F('Present value of a constant stream', 5, ['discount'], R`$$x+\delta x+\delta^2x+\dots=\frac{x}{1-\delta}$$`, '$\\delta$ discount factor.', 'Infinite horizon, $0<\\delta<1$.', 'Probability of continuation acts like δ.', 'x = 2, δ = 0.5: 4.', 1),
+  F('Grim-trigger threshold', 5, ['grim'], R`$$\frac{R}{1-\delta}\ge T+\frac{\delta P}{1-\delta}\iff\delta\ge\frac{T-R}{T-P}$$`, 'T temptation, R reward, P punishment.', 'PD with grim trigger.', 'Check the deviation once; the rest is punishment.', 'T=3, R=2, P=1: δ ≥ ½.', 1),
+  F('ESS test', 5, ['ess'], R`$$u(s,s)>u(m,s)\ \text{or}\ [u(s,s)=u(m,s)\ \text{and}\ u(s,m)>u(m,m)]$$`, 's incumbent, m mutant.', 'Symmetric 2-player game.', 'Strict NE ⇒ ESS.', 'Slow/Fast: both strict NE ⇒ both ESS.', 1),
+  F('Hawk–Dove mixed ESS', 5, ['hawk-dove'], R`$$p^*=\frac{V}{C}\quad(C>V)$$`, 'V prize, C fight cost.', 'C > V.', 'If V ≥ C, Hawk is the ESS.', 'V=2, C=6: 1/3 hawks.'),
+  F('Bayes’ rule', 6, ['bayes'], R`$$P(A\mid E)=\frac{P(E\mid A)P(A)}{P(E\mid A)P(A)+P(E\mid A^c)P(A^c)}$$`, 'Prior P(A), likelihood P(E|A).', 'Any update.', 'Equal priors cancel.', 'Urn 2:1, one blue: 2/3.', 1),
+  F('Expected payoff over types', 6, ['bne'], R`$$EU_i(a_i)=\sum_{t}\pi(t)\,u_i(a_i,s_{-i}(t))$$`, 'π type probabilities.', 'Bayesian games.', 'Compute row by row, type by type.', 'BoS meet/avoid with π: a, π·a, (1−π)·a.', 1),
+  F('Cascade posterior (symmetric urns)', 8, ['cascade'], R`$$\frac{P(U_R\mid\cdot)}{P(U_B\mid\cdot)}=\left(\frac{k}{m}\right)^{\#\text{red}-\#\text{blue}}$$`, 'k majority, m minority balls.', 'Equal priors, draws with replacement.', 'Only the net count matters.', '4:2, (R,R,B): odds 2 ⇒ 2/3.', 1),
+  F('Sequence total probability', 8, ['cascade'], R`$$P(\text{seq})=\tfrac12P(\text{seq}\mid U_B)+\tfrac12P(\text{seq}\mid U_R)$$`, '', 'Equal priors.', 'Do not forget the ½.', '4:2 (R,R,B): ½(2/27 + 4/27) = 1/9.', 1),
+  F('Borda score', 8, ['positional'], R`$$\text{score}(x)=\sum_{\text{voters}}(K-\text{rank}(x))$$`, 'K alternatives; rank 1 = top.', 'Full rankings.', 'Constant shifts (4/3/2/1) give the same ranking.', '2024 T2: D 6, C 5, B 4, A 3.', 1),
+  F('Jury theorem, N = 3', 8, ['jury'], R`$$P=q^3+3q^2(1-q)$$`, 'q individual accuracy.', 'Independent, sincere, simultaneous.', 'Rises with N if q > ½.', 'q = 0.6: 0.648.')
 ];
 
 const COMPARISONS = [
@@ -162,7 +194,23 @@ const FLASHCARDS = [
     [4, 'PYQ tree: strategies of P1 and P2?', '4 (AE, AF, BE, BF) and 2.'],
     [4, 'PYQ tree (2024–25 payoffs): # pure NE and SPE?', '3; (AF, D).'],
     [4, 'PYQ tree (2026 payoffs): # pure NE and SPE?', '4; (BE, C).'],
-    [4, 'Entry game SPE?', '(E, A) — fighting is a non-credible threat.']
+    [4, 'Entry game SPE?', '(E, A) — fighting is a non-credible threat.'],
+    [5, 'Finitely repeated PD: last period?', 'Defect is dominant whatever the history; backward induction ⇒ defect always.'],
+    [5, '2026 T2 PD repeated twice after (D,D): j, l, m, r?', '7, 4, 8, 6 — add 3 to every stage payoff.'],
+    [5, 'Grim trigger in PD: condition?', 'δ ≥ (T − R)/(T − P).'],
+    [5, 'Both pure NE strict in Slow/Fast — ESS?', 'Both are ESS.'],
+    [6, 'Prior ½, signal accuracy q: posterior after one signal?', 'q.'],
+    [6, 'BNE = ?', 'A strategy for every type; each type best-responds in expectation.'],
+    [7, 'Gale–Shapley, men propose — who gains?', 'Men get their best stable partner; women their worst.'],
+    [7, 'Lecture GS example (men propose)?', 'A–d, B–c, C–b, D–a.'],
+    [7, '0 in a preference table means…', 'Unacceptable: that pair can never be matched.'],
+    [8, 'When does a cascade start (symmetric urns)?', 'When revealed signals of one colour lead by 2.'],
+    [8, 'Lecture 2:1 urn: false cascade probability?', '1/9 (first two draw the minority colour).'],
+    [8, '3:1 urns, (R,R,B): P(red-majority)?', '3/4.'],
+    [8, '4:1 urns, (B,B,R): total probability?', '2/25.'],
+    [8, '2024 T2 Borda ranking?', 'D ≻ C ≻ B ≻ A.'],
+    [8, 'Does Borda satisfy IIA?', 'No — 2024 T2 Q232 “depends” = true; 2024 T3 Q319 “does not depend” = false.'],
+    [8, 'Arrow: unanimity + IIA + ≥3 options ⇒ ?', 'Dictatorship.']
   ].map(([w, f, b], i) => ({ id: 'fq' + i, kind: 'Exam fact', week: w, front: f, back: b }))
 ];
 
@@ -178,9 +226,29 @@ const INTEL = R`<h2>D · Recurring traps (from the PYQ decoys)</h2><ul><li>Swapp
 <h2>F · Priority classification (based on frequency and marks in the supplied papers — not a guarantee)</h2><table class="t"><tr><th>Priority</th><th>Concepts</th></tr><tr><td><span class="tag hi">High</span></td><td>Dominance & IESDS (auction); pure NE identification; indifference principle; Braess; continuous BR/NE; trees: strategies, information sets, NE of normal form, SPE, subgames.</td></tr><tr><td><span class="tag med">Medium</span></td><td>Classic games (Hawk–Dove), Nash existence/uniqueness statements, solution-concept relations, IEWDS, Cournot/Stackelberg, bystander model, NBR.</td></tr><tr><td><span class="tag sup">Supporting</span></td><td>Decision theory, preferences, classification, cooperative games, interpretations of NE and mixing, Hotelling.</td></tr></table>
 <h2>G · Suggested study order</h2><ol><li>Week 2 dominance + NE (largest share), then the tree block (Week 4).</li><li>Mixed-strategy computations (Week 3).</li><li>Continuous games and Braess arithmetic.</li><li>Remaining Medium concepts; Supporting concepts last.</li></ol>`;
 
+Object.assign(SHEETS, {
+  5: R`<h2>Must-know</h2><ul><li>Finite repetition of a game with a unique NE: backward induction ⇒ stage NE every period (last period first).</li><li>Multiple stage NE: threats of switching to the bad NE can sustain cooperation early on.</li><li>Discounting: stream $x$ worth $x/(1-\delta)$.</li><li>Grim trigger: $\delta\ge\frac{T-R}{T-P}$. Tit-for-tat; folk theorem.</li><li>ESS: strict NE, or tie with $u(s,m)>u(m,m)$. Hawk–Dove: $p^*=V/C$ when $C>V$.</li></ul><h2>PYQ pattern</h2><ul><li>PD block every paper: unique NE (D,D); last period ⇒ Defect dominant <b>irrespective of history</b>.</li><li>2026 T2: two-period table after (D,D): j=7, l=4, m=8, r=6.</li><li>Slow/Fast ESS pair; X/Y ESS; campaign repeated game; 3×3 grim threshold.</li></ul>`,
+  6: R`<h2>Must-know</h2><ul><li>Incomplete information → types and a common prior (Harsanyi).</li><li>Bayes: posterior = likelihood × prior ÷ total.</li><li>BNE: a plan for every type; each type maximises expected payoff.</li><li>BoS with “meet/avoid” types: build each type’s expected table with weights π, 1−π; tie at the threshold π.</li><li>First-price auction: shade the bid below value.</li><li>Cooperative games: core; coopetition (grow the pie, then split it).</li></ul><h2>PYQ pattern</h2><ul><li>Every paper: Bayesian BoS block — fill expected-payoff cells (SA), then BNE MCQs.</li><li>θ game (2025 T2).</li></ul>`,
+  7: R`<h2>Must-know</h2><ul><li>Stable = no blocking pair. Always exists (Gale–Shapley).</li><li>Deferred acceptance: proposers go down their lists; receivers hold the best offer so far.</li><li>Proposer-optimal, receiver-pessimal. Truth-telling is dominant for proposers.</li><li>Unequal sides ⇒ some stay single; 0 = unacceptable.</li><li>Market design: residency match, school choice, kidney exchange.</li></ul><h2>PYQ pattern</h2><ul><li>4×4 tables, men propose (2024 T2, 2025 T3: A–b, B–c, C–d, D–a; type the lower-case letter — case-sensitive).</li><li>2025 T2: 5 women / 3 men — two women “None”.</li><li>2024 T3: women propose with unacceptable partners.</li></ul>`,
+  8: R`<h2>Must-know</h2><ul><li>Cascade conditions: sequential, private signals, only actions observed, discrete actions.</li><li>Symmetric urns: posterior odds $=(k/m)^{\#\text{maj}-\#\text{min}}$; cascade once revealed signals lead by 2.</li><li>False cascade (2:1) = 1/9; fragile to public information.</li><li>Majority cycles (Condorcet paradox); agenda setter: the option introduced last wins.</li><li>Plurality (firsts only, spoilers); Borda $K-1,\dots,0$ (complete &amp; transitive, violates IIA).</li><li>Arrow: unanimity + IIA + ≥ 3 options ⇒ dictator.</li><li>Jury theorem; broken by pivotal (strategic) and sequential voting.</li></ul><h2>PYQ answers</h2><table class="t"><tr><th>Paper</th><th>Urns</th><th>Sequence</th><th>Lik. B</th><th>Lik. R</th><th>Total</th><th>P(red-maj)</th></tr><tr><td>2024 T2, 2025 T3</td><td>3:1</td><td>R,R,B</td><td>3/64</td><td>9/64</td><td>3/32</td><td>3/4</td></tr><tr><td>2024 T3</td><td>4:1</td><td>B,B,R</td><td>16/125</td><td>4/125</td><td>2/25</td><td>1/5</td></tr><tr><td>2025 T2</td><td>4:2</td><td>B,B,R</td><td>4/27</td><td>2/27</td><td>1/9</td><td>1/3</td></tr><tr><td>2026 T2</td><td>4:2</td><td>R,R,B</td><td>2/27</td><td>4/27</td><td>1/9</td><td>2/3</td></tr></table><p>Voting: plurality B (119 thousand firsts); Borda D ≻ C ≻ B ≻ A; Borda statements — read whether II says “depends” or “does not depend”.</p>`
+});
+const INTEL_Q2 = R`<h2>H · Quiz 2 (Weeks 5–8) — recurring families</h2><p class="small muted">From the five supplied Quiz 2 papers (2024 T2 – 2026 T2). Every paper reuses the same families with new numbers.</p><table class="t"><tr><th>Family</th><th>Week</th><th>Appears in</th><th>Typical items</th></tr>
+<tr><td>Urn cascade (Bayes)</td><td>8</td><td>all five</td><td>6–7 MCQs: one-ball probability, one-ball posterior, sequence likelihoods, total, posterior</td></tr>
+<tr><td>Bayesian game (BoS meet/avoid; θ game in 2025 T2)</td><td>6</td><td>all five (BoS in four)</td><td>Fill expected-payoff cells (SA), then BNE MCQs</td></tr>
+<tr><td>Gale–Shapley 4×4</td><td>7</td><td>all five</td><td>Who is matched with whom (text or MCQ); proposer side varies</td></tr>
+<tr><td>Prisoners’ dilemma, finitely repeated</td><td>5</td><td>2024 T2, 2025 T3, 2026 T2</td><td>Unique NE; last-period dominance; two-period table (2026)</td></tr>
+<tr><td>ESS (Slow/Fast, X/Y)</td><td>5</td><td>2024 T2, 2025 T2, 2025 T3, 2026 T2</td><td>NE and ESS MCQs</td></tr>
+<tr><td>Repeated campaign / grim threshold</td><td>5</td><td>2024 T3, 2025 T2, 2026 T2</td><td>δ thresholds, discounting</td></tr>
+<tr><td>Voting (plurality, Borda, IIA)</td><td>8</td><td>2024 T2, 2024 T3</td><td>Winner, group ranking, statement pairs</td></tr></table>
+<h2>I · The Quiz 1 (Sep 2026) pattern change — what it means for Quiz 2</h2><ul><li>Sep 2026 Quiz 1: 17 items, 25 marks, <b>all MCQ</b>, built from 4 comprehension blocks — and every block was a <b>new scenario</b> (3×3 IESDS, n-firm entry 150/n − 62 with 3 pure NE, a 2-level tree with 6 subgames, differentiated Bertrand at P = 6).</li><li>New item styles: chained sub-questions (one error propagates), counting questions (“how many subgames / pure NE”), and <b>negated stems</b> (“which statement is incorrect”).</li><li>Expect the same in Quiz 2: unfamiliar urn sizes and longer sequences, a 5×5 or 3-sided matching table, a Bayesian game other than BoS, repeated games with a non-PD stage game, voting profiles you have not seen.</li><li>Response: drill the <b>method</b>, not the numbers. Use the “Quiz 2 Spartan” mock — it mixes in the harder-than-exam variations.</li></ul>
+<h2>J · Quiz 2 traps</h2><ul><li>Cascade: P(ball | urn) vs P(urn | ball); total probability without the ½.</li><li>Matching: case-sensitive text answers; reading the women’s table along the wrong axis; ignoring 0 = unacceptable.</li><li>PD: “dominant for a particular history” — history never changes last-period payoffs.</li><li>Borda: statement II flips between papers.</li><li>BNE: a strategy must name an action for <b>every</b> type.</li></ul>`;
 const NPYQ = QUESTIONS.filter(q => q.src === 'PYQ').length;
 const SOURCES_HTML = R`<h2>Inventory and processing status</h2><table class="t"><tr><th>Resource</th><th>Type / priority</th><th>Status</th></tr>
 <tr><td>q1 pyqs/ms4023_2024T2, 2024T3, 2025T2, 2025T3, 2026T2 (Quiz 1 papers)</td><td>Course material — highest priority</td><td>Fully processed. Text layer extracted; image-only stems/tables/keys read from rendered pages. ${NPYQ} game-theory items mapped. Non–game-theory sections in the same PDFs (Managerial Economics, Market Research) excluded.</td></tr>
+<tr><td>quiz 2 lecture notes and pyqs/ms4023_2024T2, 2024T3, 2025T2, 2025T3, 2026T2 (Quiz 2 papers)</td><td>Course material — highest priority</td><td>Game-theory section fully processed (Weeks 5–8). Image-only tables and fraction options read from rendered pages. Every key re-derived; matching and cascade keys are recomputed by code at load and the page refuses to load on a mismatch.</td></tr>
+<tr><td>Week 5–7 lecture notes (.docx), Week 8 lecture notes (.md)</td><td>Lecture notes</td><td>Processed; examples reused after independent verification.</td></tr>
+<tr><td>quiz 1 sep 2026 new pattern and difficulty.pdf</td><td>Latest Quiz 1 paper</td><td>Analysed for the pattern change (Examination intelligence §I). Its items are not yet mapped as PYQs.</td></tr>
+<tr><td>Book2_Quiz2_Preparation_Guide.pdf</td><td>Personal guide</td><td>Present in the folder; not used as a source of keys.</td></tr>
 <tr><td>gt quiz 1.pdf (personal Quiz-1 preparation guide, 70 pp.)</td><td>Personal notes</td><td>Processed; used for topic emphasis and cross-checks. Its annuity / production-theory items belong to Managerial Economics and are excluded.</td></tr>
 <tr><td>NotebookLM lecture notes — Weeks 1, 3, 4 (.docx), Week 2 (.md)</td><td>Lecture notes (cross-checked, lower priority)</td><td>Processed; examples reused only after independent verification. Disagreements listed below.</td></tr>
 <tr><td>Dixit, Skeath & Reiley, <i>Games of Strategy</i> (Ch. 2–5, 7)</td><td>Prescribed textbook</td><td>Used for definitions, classic games, continuous games and mixed strategies. Chapter references are given at chapter level only (no page numbers cited).</td></tr>

@@ -1,4 +1,4 @@
-/* ===== Game Theory Quiz 1 Dashboard — application engine ===== */
+/* ===== Game Theory Quiz 1 + Quiz 2 Dashboard — application engine ===== */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -174,7 +174,7 @@ function mountQ(container, q, opts = {}) {
 /* ---------- sidebar ---------- */
 function sideHTML() {
   let h = `<div class="grp">Dashboard</div><a class="nav" href="#/">Home</a>`;
-  h += `<div class="grp">Syllabus (Weeks 1–4)</div>`;
+  h += `<div class="grp">Syllabus (Weeks 1–8)</div>`;
   WEEKS.forEach(w => {
     h += `<details ${location.hash.includes('/week/' + w.n) || (location.hash.startsWith('#/c/') && topicOf[location.hash.slice(4)] && topicOf[location.hash.slice(4)].w === w.n) ? 'open' : ''}><summary>Week ${w.n} · ${w.short}</summary>`;
     h += `<a class="nav" style="padding-left:34px" href="#/week/${w.n}">Week ${w.n} overview</a>`;
@@ -207,7 +207,7 @@ function recommend() {
   const next = ORDER.find(id => !S.studied[id]); if (next) return `<b>Continue the syllabus:</b> <a href="#/c/${next}">${CON[next].title}</a> (Week ${topicOf[next].w}, ${CON[next].pri} priority).`;
   const weak = ORDER.map(id => [id, conceptStats(id)]).filter(x => x[1].acc !== null && !x[1].mastered).sort((a, b) => a[1].acc - b[1].acc)[0];
   if (weak) return `<b>Strengthen:</b> <a href="#/c/${weak[0]}">${CON[weak[0]].title}</a> — accuracy ${pct(weak[1].acc)}; answer its checkpoint and PYQs again.`;
-  return `<b>Exam rehearsal:</b> take the <a href="#/mock">cumulative Week 1–4 mock</a>.`;
+  return `<b>Exam rehearsal:</b> take the <a href="#/mock">Quiz 2 Spartan mock</a> (Weeks 5–8, variations included), then a cumulative Week 1–4 mock.`;
 }
 V.home = () => {
   const total = ORDER.length, studied = ORDER.filter(id => S.studied[id]).length, mastered = ORDER.filter(id => conceptStats(id).mastered).length;
@@ -216,7 +216,7 @@ V.home = () => {
   const allAtt = QUESTIONS.filter(q => S.att[q.id] && autoGradable(q)); const allAcc = allAtt.length ? allAtt.filter(q => S.att[q.id].last.ok).length / allAtt.length : null;
   const mk = S.mocks; const lastMock = mk[mk.length - 1]; const best = mk.length ? Math.max(...mk.map(m => m.pct)) : null;
   const weak = ORDER.map(id => [id, conceptStats(id)]).filter(x => x[1].done >= 2 && x[1].acc < 0.8).sort((a, b) => a[1].acc - b[1].acc).slice(0, 5);
-  let h = `<div class="wide"><div class="crumb">Game Theory &amp; Strategy · Quiz 1 preparation</div><h1>Weeks 1–4 learning &amp; exam dashboard</h1>
+  let h = `<div class="wide"><div class="crumb">Game Theory &amp; Strategy · Quiz 1 + Quiz 2 preparation</div><h1>Weeks 1–8 learning &amp; exam dashboard</h1>
   <p class="muted" style="margin-top:0">Built from your notes, the lecture notes, the prescribed textbook and ${pyqs.length} original quiz questions from five past papers (2024 T2 – 2026 T2). Every past-paper question sits under the concept it tests.</p>
   <div class="panel" style="border-color:var(--acc)">${recommend()}</div>
   <div class="grid g4">
@@ -319,17 +319,17 @@ V.practice = () => filterView('practice');
 V.mock = () => {
   const P = qParams();
   let h = `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Mock examinations</h1>
-  <p class="muted">Five preset mocks use past-paper item types (MCQ/MSQ/numeric), sampled round-robin across concepts; items that share a passage show it with each item, but are not grouped into blocks. You can change scope, difficulty and length. Answers are hidden until you submit. Self-graded short answers are excluded because they cannot be scored automatically.</p>
-  <div class="panel"><div class="row"><b>Presets:</b>${WEEKS.map(w => `<button class="btn ghost sm" data-pre="${w.n}">Week ${w.n} mock</button>`).join('')}<button class="btn ghost sm" data-pre="all">Cumulative Weeks 1–4</button></div>
+  <p class="muted">Preset mocks use past-paper item types (MCQ/MSQ/numeric), sampled round-robin across concepts; items that share a passage show it with each item, but are not grouped into blocks. You can change scope, difficulty and length. Answers are hidden until you submit. Self-graded short answers are excluded because they cannot be scored automatically.</p>
+  <div class="panel"><div class="row"><b>Presets:</b>${WEEKS.map(w => `<button class="btn ghost sm" data-pre="${w.n}">Week ${w.n} mock</button>`).join('')}<button class="btn ghost sm" data-pre="q1">Quiz 1 · Weeks 1–4</button><button class="btn ghost sm" data-pre="q2">Quiz 2 · Weeks 5–8</button><button class="btn sm" data-pre="q2s">Quiz 2 Spartan (harder)</button><button class="btn ghost sm" data-pre="all">Full course 1–8</button></div><p class="small muted">Spartan = Weeks 5–8, Moderate and harder only, harder-than-exam variations allowed, 20 items. Every press draws a fresh paper.</p>
   <div class="row small" style="margin-top:10px">
-   <label>Scope <select id="mScope"><option value="all">Weeks 1–4</option>${WEEKS.map(w => `<option value="${w.n}" ${P.w == w.n ? 'selected' : ''}>Week ${w.n}</option>`).join('')}</select></label>
+   <label>Scope <select id="mScope"><option value="q1">Weeks 1–4 (Quiz 1)</option><option value="q2">Weeks 5–8 (Quiz 2)</option><option value="all">Weeks 1–8</option>${WEEKS.map(w => `<option value="${w.n}" ${P.w == w.n ? 'selected' : ''}>Week ${w.n}</option>`).join('')}</select></label>
    <label>Questions <input id="mN" type="number" min="3" max="60" value="15" style="width:70px"></label>
-   <label>Difficulty <select id="mD"><option value="mix">Mixed (exam-like)</option><option value="em">Easy + Moderate</option><option value="md">Moderate + Difficult</option><option value="da">Difficult + Advanced</option></select></label>
-   <label>Pool <select id="mP"><option value="all">PYQs + new practice</option><option value="pyq">PYQs only</option><option value="new">New practice only</option></select></label>
+   <label>Difficulty <select id="mD"><option value="mix">Mixed (exam-like)</option><option value="em">Easy + Moderate</option><option value="md">Moderate + Difficult</option><option value="da">Difficult + Advanced</option><option value="mh">Moderate and harder (Spartan)</option></select></label>
+   <label>Pool <select id="mP"><option value="all">PYQs + new practice</option><option value="pyq">PYQs only</option><option value="new">New practice only</option><option value="spartan">Spartan: PYQs + new + variations</option></select></label>
    <button class="btn" id="mGo">Start mock</button></div></div><div id="mockArea"></div></div>`;
   setTimeout(() => {
     if (P.w) $('#mScope').value = P.w;
-    $$('[data-pre]').forEach(b => b.onclick = () => { $('#mScope').value = b.dataset.pre; $('#mN').value = b.dataset.pre === 'all' ? 25 : 15; $('#mD').value = 'mix'; $('#mP').value = 'all'; startMock(); });
+    $$('[data-pre]').forEach(b => b.onclick = () => { const p = b.dataset.pre, sp = p === 'q2s'; $('#mScope').value = sp ? 'q2' : p; $('#mN').value = sp ? 20 : /^(all|q1|q2)$/.test(p) ? 25 : 15; $('#mD').value = sp ? 'mh' : 'mix'; $('#mP').value = sp ? 'spartan' : 'all'; startMock(); });
     $('#mGo').onclick = startMock;
   });
   return h;
@@ -337,8 +337,9 @@ V.mock = () => {
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startMock() {
   const scope = $('#mScope').value, n = Math.max(3, Math.min(60, +$('#mN').value || 15)), d = $('#mD').value, pool = $('#mP').value;
-  const okD = { mix: () => true, em: q => ['Easy', 'Moderate'].includes(q.diff), md: q => ['Moderate', 'Difficult'].includes(q.diff), da: q => ['Difficult', 'Advanced'].includes(q.diff) }[d];
-  let cand = QUESTIONS.filter(q => autoGradable(q) && q.src !== 'VAR' && (scope === 'all' || q.week == scope) && okD(q) && (pool === 'all' || (pool === 'pyq' ? q.src === 'PYQ' : q.src !== 'PYQ')));
+  const inScope = q => scope === 'all' || (scope === 'q1' ? q.week <= 4 : scope === 'q2' ? q.week >= 5 : q.week == scope);
+  const okD = { mix: () => true, em: q => ['Easy', 'Moderate'].includes(q.diff), md: q => ['Moderate', 'Difficult'].includes(q.diff), mh: q => q.diff !== 'Easy', da: q => ['Difficult', 'Advanced'].includes(q.diff) }[d];
+  let cand = QUESTIONS.filter(q => autoGradable(q) && (q.src !== 'VAR' || pool === 'spartan') && inScope(q) && okD(q) && (pool === 'all' || pool === 'spartan' || (pool === 'pyq' ? q.src === 'PYQ' : q.src !== 'PYQ')));
   // de-duplicate identical repeated PYQs (same stem+context) so a mock doesn't ask the same item twice
   const seen = new Set(); cand = shuffle(cand).filter(q => { const k = strip(q.ctx || '').slice(0, 60) + strip(q.stem); if (seen.has(k)) return false; seen.add(k); return true; });
   // round-robin across concepts for coverage
@@ -348,7 +349,7 @@ function startMock() {
   pick.sort((a, b) => a.week - b.week || ORDER.indexOf(a.cs[0]) - ORDER.indexOf(b.cs[0]));
   const area = $('#mockArea'); area.innerHTML = '';
   if (!pick.length) { area.innerHTML = '<p class="fb no">No questions match these settings. Widen the difficulty or pool.</p>'; return; }
-  const scopeTxt = (scope === 'all' ? 'Weeks 1–4' : 'Week ' + scope) + ` · ${pick.length} Q · ${$('#mD').selectedOptions[0].text} · ${$('#mP').selectedOptions[0].text}`;
+  const scopeTxt = ({ all: 'Weeks 1–8', q1: 'Weeks 1–4 (Quiz 1)', q2: 'Weeks 5–8 (Quiz 2)' }[scope] || 'Week ' + scope) + ` · ${pick.length} Q · ${$('#mD').selectedOptions[0].text} · ${$('#mP').selectedOptions[0].text}`;
   area.innerHTML = `<div class="panel row"><b>${scopeTxt}</b>${pick.length < n ? `<span class="small muted">(only ${pick.length} matching questions available)</span>` : ''}<span id="mTimer" class="small muted" style="margin-left:auto"></span></div><div id="mQs"></div><button class="btn" id="mSubmit">Submit mock</button>`;
   const t0 = Date.now(); const tm = setInterval(() => { const el = $('#mTimer'); if (!el) return clearInterval(tm); const s = Math.floor((Date.now() - t0) / 1000); el.textContent = `Elapsed ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
   const handles = pick.map((q, i) => { const d = document.createElement('div'); d.innerHTML = `<div class="small muted" style="margin-top:14px">Question ${i + 1} of ${pick.length}</div>`; $('#mQs').appendChild(d); return [q, mountQ(d, q, { mode: 'mock' })]; });
@@ -441,7 +442,7 @@ V.cards = () => {
 };
 function formulaHTML(f) { return `<div class="panel"><div class="row"><b>${f.name}</b><span class="tag">W${f.week}</span>${(f.cs || []).map(c => CON[c] ? `<a class="small" href="#/c/${c}">${CON[c].title}</a>` : '').join(' ')}</div><div style="margin:6px 0">${f.tex}</div><div class="small"><b>Symbols:</b> ${f.sym}</div><div class="small"><b>Applies when:</b> ${f.cond}</div>${f.note ? `<div class="small"><b>Note:</b> ${f.note}</div>` : ''}${f.ex ? `<div class="small"><b>Example:</b> ${f.ex}</div>` : ''}</div>`; }
 function compareHTML(c) { return `<div class="panel"><h3 style="margin-top:0">${c.title}</h3><table class="t"><tr><th></th><th>${c.a}</th><th>${c.b}</th></tr>${c.rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>${c.tip ? `<div class="small"><b>Exam tip:</b> ${c.tip}</div>` : ''}</div>`; }
-V.formulas = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Formula &amp; notation handbook</h1><p class="muted">Every formula used in Weeks 1–4, with symbols, conditions of applicability and an example.</p>${WEEKS.map(w => `<h2>Week ${w.n}</h2>` + FORMULAS.filter(f => f.week === w.n).map(formulaHTML).join('')).join('')}</div>`; };
+V.formulas = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Formula &amp; notation handbook</h1><p class="muted">Every formula used in Weeks 1–8, with symbols, conditions of applicability and an example.</p>${WEEKS.map(w => `<h2>Week ${w.n}</h2>` + FORMULAS.filter(f => f.week === w.n).map(formulaHTML).join('')).join('')}</div>`; };
 V.compare = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Concept comparison handbook</h1><p class="muted">Side-by-side contrasts of the pairs that past papers and students most often confuse.</p>${COMPARISONS.map(compareHTML).join('')}</div>`; };
 V.glossary = () => {
   setTimeout(() => {
@@ -468,13 +469,13 @@ V.intel = () => {
   const untested = ORDER.filter(id => !P.some(q => q.cs.includes(id)));
   const tbl = (m, lab, f = k => k) => `<table class="t"><tr><th>${lab}</th><th>Items</th><th>Share</th></tr>${Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${f(k)}</td><td>${v}</td><td>${Math.round(v / P.length * 100)}%</td></tr>`).join('')}</table>`;
   setTimeout(() => typeset($('#main')));
-  return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Examination intelligence</h1><p class="muted">Computed live from the ${P.length} mapped PYQ items (five papers). Historical frequency describes the past; it does not guarantee what the next paper will ask.</p>
+  return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Examination intelligence</h1><p class="muted">Computed live from the ${P.length} mapped PYQ items (five Quiz 1 papers + five Quiz 2 papers). Historical frequency describes the past; it does not guarantee what the next paper will ask.</p>
   <h2>A · Topic frequency</h2><h3>By week</h3>${tbl(byW, 'Week', k => 'Week ' + k)}<h3>By primary concept</h3><table class="t"><tr><th>Concept</th><th>Week</th><th>Items</th><th>Marks</th></tr>${Object.entries(byC).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td><a href="#/c/${k}">${CON[k].title}</a></td><td>${topicOf[k].w}</td><td>${v}</td><td>${marks[k]}</td></tr>`).join('')}</table>
   <h3>Syllabus concepts not appearing in any supplied PYQ (${untested.length})</h3><p class="small">${untested.map(id => `<a href="#/c/${id}">${CON[id].title}</a>`).join(' · ')}</p>
   <h3>By paper</h3>${tbl(byPaper, 'Paper')}
   <h2>B · Question structure</h2>${tbl(byCat, 'Category')}
   <h2>C · Difficulty</h2>${tbl(byD, 'Difficulty')}
-  ${INTEL}</div>`;
+  ${INTEL}${INTEL_Q2}</div>`;
 };
 V.sources = () => { setTimeout(() => typeset($('#main'))); return `<div class="wide"><div class="crumb"><a href="#/">Home</a></div><h1>Sources &amp; coverage</h1>${SOURCES_HTML}<h2>Source coverage matrix</h2><p class="small muted">✓ = covered; blank = not covered. PYQ column counts mapped items (primary or secondary).</p><table class="t"><tr><th>Concept</th><th>Wk</th><th>Personal notes (Quiz-1 guide)</th><th>Textbook (Dixit, Skeath &amp; Reiley)</th><th>Lecture notes (NotebookLM)</th><th>PYQs</th></tr>${ORDER.map(id => { const c = CON[id]; const n = QUESTIONS.filter(q => q.src === 'PYQ' && q.cs.includes(id)).length; return `<tr><td><a href="#/c/${id}">${c.title}</a></td><td>${c.week}</td><td>${c.src.notes || ''}</td><td>${c.src.text || ''}</td><td>${c.src.lec || ''}</td><td>${n || ''}</td></tr>`; }).join('')}</table>${DISCREPANCIES_HTML}</div>`; };
 V.qa = () => { setTimeout(() => typeset($('#main'))); return `<div class="wrap"><div class="crumb"><a href="#/">Home</a></div><h1>Quality assurance report</h1>${QA_HTML}</div>`; };

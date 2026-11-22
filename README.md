@@ -3,8 +3,8 @@
 An interactive, single-page study dashboard for **Game Theory and Strategy (ms4023)**, IIT Madras BS programme.
 It teaches every syllabus concept from first principles, maps every past-paper question to the concept it tests, and tracks your progress with spaced repetition.
 
-**Current coverage:** Quiz 1, Weeks 1–4.
-**Planned:** Weeks 5–8 (Quiz 2), Weeks 9–12, and a cumulative end-term mode (see [Roadmap](#roadmap)).
+**Current coverage:** Quiz 1 (Weeks 1–4) and Quiz 2 (Weeks 5–8).
+**Planned:** Weeks 9–12 and a cumulative end-term mode (see [Roadmap](#roadmap)).
 
 ---
 
@@ -12,13 +12,13 @@ It teaches every syllabus concept from first principles, maps every past-paper q
 
 | Area | What you get |
 |---|---|
-| **Concepts** | 40 concepts, each taught with a 10-part framework: intuition, why it matters, formal definition, mathematics, three graded worked examples, visuals, connections, misconceptions, exam perspective and an interactive checkpoint |
-| **Past papers** | 86 previous-year questions from five Quiz 1 papers (2024 T2 – 2026 T2), each with the original wording, a verified key, a step-by-step solution, per-option analysis, traps and a labelled variation |
+| **Concepts** | 63 concepts, each taught with a 10-part framework: intuition, why it matters, formal definition, mathematics, three graded worked examples, visuals, connections, misconceptions, exam perspective and an interactive checkpoint |
+| **Past papers** | 220 previous-year questions: 86 from five Quiz 1 papers and 134 from five Quiz 2 papers (2024 T2 – 2026 T2). Each has the original wording, a verified key, a step-by-step solution, per-option analysis, traps and at least one labelled harder variation. Matching and cascade keys are recomputed by code when the page loads |
 | **Practice** | MCQ, MSQ, numeric (fractions accepted) and self-graded short answers; answers stay hidden until you submit |
-| **Mock exams** | Per-week and cumulative mocks with configurable length, difficulty and question pool; score, solutions, topic-wise performance and revision advice after submission |
-| **Revision** | Leitner spaced repetition (0, 0, 1, 3, 7, 15 days), an error notebook, 119 flashcards and weekly revision sheets |
-| **Reference** | Formula handbook, comparison tables, a 77-term glossary and a worked-problem library |
-| **Exam intelligence** | Topic, question-type and difficulty frequencies computed live from the mapped papers. Past frequency does not guarantee future questions |
+| **Mock exams** | Per-week, Quiz 1, Quiz 2, full-course and *Quiz 2 Spartan* mocks (Moderate and harder, variations included) with configurable length, difficulty and question pool; score, solutions, topic-wise performance and revision advice after submission |
+| **Revision** | Leitner spaced repetition (0, 0, 1, 3, 7, 15 days), an error notebook, 167 flashcards and weekly revision sheets |
+| **Reference** | Formula handbook, comparison tables, a 99-term glossary and a worked-problem library |
+| **Exam intelligence** | Topic, question-type and difficulty frequencies computed live from the mapped papers, recurring Quiz 2 families, and an analysis of the harder Sep 2026 Quiz 1 pattern. Past frequency does not guarantee future questions |
 | **App** | Global search, light/dark themes, mobile layout and math rendering (MathJax). Progress is saved in your browser and can be reset |
 
 ## Quick start
@@ -55,21 +55,21 @@ Then open http://localhost:8000.
     ├── styles.css        # light/dark theme and layout
     ├── helpers.js        # rendering helpers (payoff matrices, trees, math)
     ├── data_core.js      # registries + WEEKS syllabus structure
-    ├── data_w1.js … data_w4.js   # concepts and checkpoints, one file per week
-    ├── data_pyq.js       # past-paper questions and variations
+    ├── data_w1.js … data_w8.js   # concepts and checkpoints, one file per week
+    ├── data_pyq.js       # Quiz 1 past-paper questions and variations
+    ├── data_pyq2.js      # Quiz 2 past-paper questions and variations
     ├── data_extra.js     # glossary, formulas, comparisons, flashcards, sheets, reports
     └── app.js            # routing, question engine, mocks, tracking
 ```
 
-## Adding a new week (e.g. Week 5)
+## Adding a new week (e.g. Week 9)
 
-1. **Syllabus:** add the week to `WEEKS` in `src/data_core.js`, giving its topics and concept ids.
-2. **Content:** create `src/data_w5.js` and register concepts with `C({...})` and checkpoints with `Q({...})`. Copy the shape of an existing week.
-3. **Build list:** add `'data_w5.js'` after `'data_w4.js'` in the `JS` list in `build.py`.
-4. **Past papers:** add questions to `src/data_pyq.js` using `PQ(paper, qno, marks, type, {...})`.
-5. **Reference data:** add glossary, formulas and flashcards in `src/data_extra.js`.
-6. **Check and rebuild:** run `node scripts/check.js && python build.py`.
-7. **Commit and push.** Render redeploys automatically.
+1. **Content:** create `src/data_w9.js`. Start it with `WEEKS.push({n: 9, ...})` (topics and concept ids), then register concepts with `C({...})` and checkpoints with `Q({...})`. Copy the shape of `data_w8.js`; the theory style is described in `docs/THEORY_STYLE.md`.
+2. **Build list:** add `'data_w9.js'` after `'data_w8.js'` in the `JS` list in `build.py`.
+3. **Past papers:** add questions with `PQ(...)` (Quiz 1, `data_pyq.js`) or `PQ2(...)` (Quiz 2, `data_pyq2.js`), and give every family a variation with `VQ(...)`.
+4. **Reference data:** add glossary, formulas and flashcards in `src/data_extra.js`.
+5. **Check and rebuild:** run `node scripts/check.js && python build.py`.
+6. **Commit and push.** Render redeploys automatically.
 
 ## Content rules
 
@@ -82,10 +82,11 @@ Then open http://localhost:8000.
 ## Roadmap
 
 - [x] Quiz 1: Weeks 1–4 (simultaneous and sequential games, pure and mixed strategies)
-- [ ] Quiz 2: Weeks 5–8
+- [x] Quiz 2: Weeks 5–8 (repeated games and ESS, Bayesian and cooperative games, matching, cascades and voting)
 - [ ] Weeks 9–12
 - [ ] End-term mode: cumulative mocks and revision across all 12 weeks
-- [ ] Exam selector (Quiz 1 / Quiz 2 / End-term) on the home page
+- [x] Quiz 1 / Quiz 2 scope in mocks
+- [ ] Map the Sep 2026 Quiz 1 paper items as PYQs
 
 ## Known limitations
 

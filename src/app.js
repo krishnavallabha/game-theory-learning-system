@@ -67,6 +67,7 @@ function grade(q, r) {
   if (q.type === 'mcq') return r === q.ans;
   if (q.type === 'msq') { const a = [...q.ans].sort().join(), b = [...(r || [])].sort().join(); return a === b; }
   if (q.type === 'num') { const x = parseNum(r); return !isNaN(x) && Math.abs(x - q.ans) <= (q.tol ?? 0.005); }
+  if (q.type === 'text') return String(r || '').trim() === q.ans;
   return !!r;
 }
 const L = i => String.fromCharCode(65 + i);
@@ -74,10 +75,10 @@ function ansText(q, r) {
   if (r === null || r === undefined || r === '') return '<em>no answer</em>';
   if (q.type === 'mcq') return `(${L(r)}) ${q.opts[r]}`;
   if (q.type === 'msq') return r.length ? r.map(i => `(${L(i)}) ${q.opts[i]}`).join('; ') : '<em>none selected</em>';
-  if (q.type === 'num') return esc(r);
+  if (q.type === 'num' || q.type === 'text') return esc(r);
   return r === true ? 'self-marked correct' : 'self-marked incorrect';
 }
-const correctText = q => q.type === 'num' ? (q.ansText || String(q.ans)) : q.type === 'short' ? 'see model answer' : ansText(q, q.ans);
+const correctText = q => (q.type === 'num' || q.type === 'text') ? (q.ansText || String(q.ans)) : q.type === 'short' ? 'see model answer' : ansText(q, q.ans);
 
 /* ---------- question rendering ---------- */
 function badges(q) {
@@ -97,6 +98,7 @@ function qHTML(q, uid) {
   h += `<div class="stem">${q.stem}</div><div class="resp">`;
   if (q.type === 'mcq' || q.type === 'msq') h += q.opts.map((o, i) => `<label class="opt"><input type="${q.type === 'mcq' ? 'radio' : 'checkbox'}" name="${uid}-o" value="${i}"><span><b>${L(i)}.</b> ${o}</span></label>`).join('');
   else if (q.type === 'num') h += `<input class="numin" type="text" inputmode="decimal" placeholder="Enter a number or fraction, e.g. 5/13" style="width:260px">`;
+  else if (q.type === 'text') h += `<input class="numin" type="text" placeholder="Type the answer (case-sensitive)" style="width:260px">`;
   else h += `<textarea class="shortin" rows="4" style="width:100%" placeholder="Write your reasoning before revealing the model answer."></textarea>`;
   h += `</div><div class="actions row" style="margin-top:8px"></div><div class="out"></div></div>`;
   return h;
@@ -104,7 +106,7 @@ function qHTML(q, uid) {
 function readResp(box, q) {
   if (q.type === 'mcq') { const c = $('input:checked', box); return c ? +c.value : null; }
   if (q.type === 'msq') return $$('input:checked', box).map(c => +c.value);
-  if (q.type === 'num') return $('.numin', box).value.trim();
+  if (q.type === 'num' || q.type === 'text') return $('.numin', box).value.trim();
   return null;
 }
 function solHTML(q, resp) {

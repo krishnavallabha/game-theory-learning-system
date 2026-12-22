@@ -249,7 +249,7 @@ C({ id: 'ess', week: 5, title: 'Evolutionarily stable strategy (ESS) and its lin
 <p>$W(S)=(1-x)a+xb$, $W(T)=(1-x)c+xd$.</p>
 ${M.box('note', 'ESS conditions', R`<p>S is an ESS if, for every mutant $T\ne S$:</p><p>(1) $u(S,S)>u(T,S)$ &nbsp; [$a>c$], <b>or</b></p><p>(2) $u(S,S)=u(T,S)$ <b>and</b> $u(S,T)>u(T,T)$ &nbsp; [$a=c$ and $b>d$].</p>`)}`,
   math: R`<p><b>Where the conditions come from.</b> $W(S)-W(T)=(1-x)(a-c)+x(b-d)$. As $x\to0$ the first term rules. If $a>c$ it is positive ⇒ S wins. If $a=c$, only $x(b-d)$ is left ⇒ need $b>d$.</p>
-<p><b>Shortcuts.</b></p><ul><li>Strict symmetric NE ($a>c$) ⇒ ESS. Always.</li><li>ESS ⇒ $(S,S)$ is a symmetric NE (both conditions give $a\ge c$).</li><li>Not an NE ($a<c$) ⇒ not an ESS.</li><li>Weak NE ($a=c$) ⇒ ESS only if $b>d$.</li></ul>
+<p><b>Shortcuts.</b></p><ul><li>Strict symmetric NE ($a>c$) ⇒ ESS. Always.</li><li>ESS ⇒ $(S,S)$ is a symmetric NE (both conditions give $a\ge c$).</li><li>Not an NE ($a< c$) ⇒ not an ESS.</li><li>Weak NE ($a=c$) ⇒ ESS only if $b>d$.</li></ul>
 <p><b>Counterexample (lecture): NE but not ESS.</b></p>${ESSM(['S', 'T'], [['5, 5', '3, 5'], ['5, 3', '4, 4']], '(S,S) is an NE (5 = 5, a tie) but 3 < 4 ⇒ S is not an ESS. T is a strict NE ⇒ T is the ESS.')}
 <p>$W(S)=5-2x$, $W(T)=5-x$ ⇒ mutants T do better for every $x>0$.</p>`,
   vis: R`<div class="grid g2">${ESSM(['Slow', 'Fast'], [['4, 4', '2, 1'], ['1, 2', '5, 5']], '2026 T2: both NE strict ⇒ ESS = Both.')}${ESSM(['X', 'Y'], [['3, 3', '0, 0'], ['0, 0', '0, 0']], '2024 T2 Game 1: Y is a weak NE; 0 > 3 fails ⇒ ESS = X only.')}</div>`,

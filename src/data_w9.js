@@ -84,7 +84,7 @@ C({ id: 'tipping', week: 9, title: 'Critical mass, tipping and why network goods
 ${M.def(R`<p>An equilibrium is <b>stable</b> if, after a small push, the crowd returns to it. It is <b>unstable</b> (a tipping point) if a small push sends the crowd away from it.</p>`)}`,
   math: R`<p><b>Find the crossings.</b> $a+vn(1-n)=p$ becomes $n^2-n+\frac{p-a}{v}=0$:</p>
 <p>$$n_{1,2}=\frac{1\mp\sqrt{1-4(p-a)/v}}{2}$$</p>
-<p>There is a <b>third</b> equilibrium: $n=0$. If everyone expects nobody, the good is worth only $a<p$, so nobody buys and the expectation comes true.</p>
+<p>There is a <b>third</b> equilibrium: $n=0$. If everyone expects nobody, the good is worth only $a< p$, so nobody buys and the expectation comes true.</p>
 <p><b>Example.</b> $a=10,\ v=100,\ p=26$. Under the root: $1-\frac{4\cdot16}{100}=0.36$, root $0.6$. So $n_1=0.2$ and $n_2=0.8$.</p>
 <ul><li>Between 0.2 and 0.8 the curve is <b>above</b> 26: the last buyer would pay more than the price, so more people join. The crowd grows to 0.8.</li><li>Below 0.2 the curve is <b>below</b> 26: the last buyer regrets it and leaves. The crowd shrinks to 0.</li><li>Above 0.8 it is below again: a few leave and the crowd falls back to 0.8.</li></ul>
 ${M.box('note', 'Result', R`<p>$$\boxed{0\text{ stable}\quad|\quad n_1\text{ unstable (critical mass)}\quad|\quad n_2\text{ stable}}$$</p><p>If the price is above $a+\frac v4$, only $n=0$ is left: nobody can make the product take off.</p>`)}
@@ -92,7 +92,7 @@ ${M.box('note', 'Result', R`<p>$$\boxed{0\text{ stable}\quad|\quad n_1\text{ uns
 <p>$$W(n)=(a-c)n+vn^2-\tfrac v2n^3$$</p>
 <p>With the numbers above and $c=26$: $W(0)=0$, $W(0.8)=25.6$, $W(1)=34$. So everyone using it is best, yet the market stops at 80%.</p>
 <p><b>Why?</b> When you join, you make the network better for all the others. You do not get paid for that, so you ignore it. The market makes <b>too little</b> of a network good.</p>
-<p class="small">Careful: the supplied notes say $W'(n)>0$ everywhere. In fact $W'(0)=a-c<0$. Welfare first dips, then rises. The conclusion still holds because $W(1)=a-c+\frac v2$ beats $W(0)=0$ whenever $c<a+\frac v4$.</p>`,
+<p class="small">Careful: the supplied notes say $W'(n)>0$ everywhere. In fact $W'(0)=a-c<0$. Welfare first dips, then rises. The conclusion still holds because $W(1)=a-c+\frac v2$ beats $W(0)=0$ whenever $c< a+\frac v4$.</p>`,
   vis: R`${M.plot({ xr: [0, 1], yr: [0, 42], xt: [[0, '0'], [0.2, 'n₁ = 0.2'], [0.5, '0.5'], [0.8, 'n₂ = 0.8']], yt: [[10, 'a = 10'], [26, 'p = 26'], [35, '35']], xlab: 'n', lines: [{ f: n => 10 + 100 * n * (1 - n), lab: 'p(n)' }], segs: [[0, 26, 1, 26, 'var(--muted)', 1]], pts: [{ x: 0.2, y: 26, lab: 'tipping point', c: 'var(--bad)', dx: -30, dy: 20 }, { x: 0.8, y: 26, lab: 'stable' }, { x: 0, y: 0.6, lab: 'n = 0 stable', dx: 10, dy: -6 }], cap: 'Left of 0.2 the crowd collapses to 0. Right of 0.2 it climbs to 0.8.' })}`,
   ex: [
     { lvl: 'Introductory', t: 'Find the three equilibria', q: R`<p>$a=5,\ v=80,\ p=20$. Find all equilibria. Where does the crowd go from 0.15? From 0.30?</p>`, s: R`<p>$1-\frac{4\cdot15}{80}=0.25$, root $0.5$. So $n_1=0.25$, $n_2=0.75$, plus $n=0$.</p><p>From 0.15 (below 0.25) → 0. From 0.30 → 0.75.</p><p><b>Now suppose</b> the firm cuts the launch price to 15.4. Then $1-\frac{4\cdot10.4}{80}=0.48$, root $\approx0.693$, $n_1\approx0.154$. A lower price lowers the hurdle. That is why new networks launch cheap or free.</p>` },

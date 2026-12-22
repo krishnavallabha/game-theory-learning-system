@@ -69,7 +69,7 @@ C({ id: 'br-graph', week: 3, title: 'Best-response correspondences & graphs', pr
   misShort: 'Drawing a best response as a single point at the indifference probability instead of the whole segment [0,1].',
   intu: R`<p>Plot each player’s best mixing probability against the other’s. Off the indifference point, the best response jumps to 0 or 1; at it, anything in [0,1] is best — a vertical/horizontal segment. Nash equilibria are exactly where the two graphs cross.</p>`,
   why: R`<ul><li>Shows at a glance how many NE a 2×2 game has (1 or 3 in generic games).</li><li>“Unique NE” vs “finitely many NE” PYQ options are answered from the crossing count.</li></ul>`,
-  formal: R`${M.def(R`<p>$B_1(q)=\{p\in[0,1]: p \text{ maximises } U_1(p,q)\}$; e.g. $B_1(q)=\{1\}$ if $q>q^*$, $[0,1]$ if $q=q^*$, $\{0\}$ if $q<q^*$ (for one orientation). NE $\iff p\in B_1(q)$ and $q\in B_2(p)$.</p>`)}`,
+  formal: R`${M.def(R`<p>$B_1(q)=\{p\in[0,1]: p \text{ maximises } U_1(p,q)\}$; e.g. $B_1(q)=\{1\}$ if $q>q^*$, $[0,1]$ if $q=q^*$, $\{0\}$ if $q< q^*$ (for one orientation). NE $\iff p\in B_1(q)$ and $q\in B_2(p)$.</p>`)}`,
   math: R`<p><b>Generic 2×2 counts.</b> Matching-Pennies-type (cycle): graphs cross once (mixed only). Coordination/anti-coordination type: three crossings (two pure + one mixed). Dominance: one pure crossing. Hence the number of NE in a generic 2×2 game is odd (1 or 3).</p>`,
   ex: [
     { lvl: 'Introductory', t: 'Matching Pennies graph', q: R`<p>Describe $B_1(q)$ and $B_2(p)$.</p>`, s: R`<p>$B_1$: p = 0 for q < ½, [0,1] at ½, 1 for q > ½. $B_2$: q = 1 for p < ½, [0,1] at ½, 0 for p > ½. Single crossing at (½,½).</p>` },

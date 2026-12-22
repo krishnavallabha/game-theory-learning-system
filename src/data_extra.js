@@ -115,7 +115,7 @@ const FORMULAS = [
   F('Bertrand (differentiated) BR & NE', 2, ['continuous-ne'], R`$$q_i=10-P_i+P_j\Rightarrow BR_i=5+\frac{P_j}{2},\ P^*=10,\ \pi^*=100$$`, '', 'Zero cost.', 'With unit cost c: BR = (10+c)/2 + P_j/2.', 'PYQs 2025 T3, 2026 T2.', 1),
   F('Linear BR fixed point', 2, ['continuous-ne'], R`$$x=\alpha+\beta x\Rightarrow x^*=\frac{\alpha}{1-\beta}\quad(|\beta|<1)$$`, '', 'Symmetric games with linear BRs.', 'Unique when |β| < 1.', 'α=5, β=½ → 10.'),
   F('Cournot duopoly', 2, ['cournot'], R`$$b_i(q_j)=\frac{a-c-q_j}{2},\quad q^*=\frac{a-c}{3},\quad P^*=\frac{a+2c}{3},\quad \pi^*=\frac{(a-c)^2}{9}$$`, '$P=a-Q$, marginal cost $c$.', 'Interior solution.', 'Monopoly Q = (a−c)/2.', 'a=12, c=0: q=4, P=4, π=16.', 1),
-  F('Hawk–Dove mixed NE', 2, ['classic-games'], R`$$p_H=\frac{v/2+d}{k+d}$$`, '$v$ resource, $k$ injury cost, $d$ display cost.', '$k>v/2$, $d<v/2$.', '', 'v=10, k=6, d=4 → 0.9.', 1),
+  F('Hawk–Dove mixed NE', 2, ['classic-games'], R`$$p_H=\frac{v/2+d}{k+d}$$`, '$v$ resource, $k$ injury cost, $d$ display cost.', '$k>v/2$, $d< v/2$.', '', 'v=10, k=6, d=4 → 0.9.', 1),
   F('Hotelling shares', 2, ['hotelling'], R`$$x_1<x_2:\ u_1=\frac{x_1+x_2}{2},\ u_2=1-\frac{x_1+x_2}{2}$$`, '', 'Uniform consumers on [0,1].', 'NE: both at ½.', ''),
   F('Braess link times (PYQ)', 2, ['braess'], R`$$t_{AX}=t_{YB}=3+3n,\ t_{AY}=19+n,\ t_{XB}=19.1+0.9n,\ t_{XY}=6+n$$`, '$n$ = cars on the link.', 'PYQ network.', 'Before: 29.9/30; after: 32 for all.', '', 1),
   F('Expected payoff (2×2)', 3, ['mixed-strategy'], R`$$U_1=pq\,u_{TL}+p(1-q)u_{TR}+(1-p)q\,u_{BL}+(1-p)(1-q)u_{BR}$$`, R`$p=\Pr(T)$, $q=\Pr(L)$.`, 'Independent mixing.', '', ''),

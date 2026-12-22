@@ -119,7 +119,6 @@ const BOS_CTX = {
 /* P1 payoff: hiB at B–B, hiS at S–S; pm = P(meet). */
 const bosVals = (pm, hiB, hiS) => ({ a: hiB, b: pm * hiB, c: (1 - pm) * hiB, d: 0, p: 0, q: (1 - pm) * hiS, r: pm * hiS, t: hiS });
 const BOS_SOLTXT = { a: 'P2 plays B as both types ⇒ B always meets', b: 'B meets only the meet type (who plays B)', c: 'B meets only the avoid type (who plays B)', d: 'nobody plays B ⇒ 0', p: 'S never meets ⇒ 0', q: 'S meets only the avoid type (who plays S)', r: 'S meets only the meet type (who plays S)', t: 'both types play S ⇒ S always meets' };
-const fmt = x => Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : Math.abs(x * 3 - Math.round(x * 3)) < 1e-9 ? `${Math.round(x * 3)}/3` : String(+x.toFixed(2));
 function bosSA(paper, q0, pm, hiB, hiS, stemF, ranges) {
   const V = bosVals(pm, hiB, hiS);
   ['a', 'b', 'c', 'd', 'p', 'q', 'r', 't'].forEach((k, i) => {

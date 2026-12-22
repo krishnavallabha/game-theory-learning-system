@@ -125,3 +125,5 @@ M.intu = h => M.box('intu', 'Intuition', h);
 M.exam = h => M.box('exam', 'Exam note', h);
 M.trap = h => M.box('trap', 'Trap', h);
 M.note = h => M.box('note', 'Note', h);
+/* short number: integers, thirds, else 2 decimals */
+const fmt = x => Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : Math.abs(x * 3 - Math.round(x * 3)) < 1e-9 ? `${Math.round(x * 3)}/3` : String(+x.toFixed(2));

@@ -114,7 +114,7 @@ function solHTML(q, resp) {
   if (q.type === 'short') h += `<h5>Model answer</h5>${q.sol}`;
   else {
     h += `<div><b>Correct answer:</b> ${correctText(q)}</div>`;
-    if (q.src === 'PYQ') h += `<div class="small muted" style="margin-top:4px">${q.key === 'official' ? 'Official answer key (green tick in the supplied paper) — independently re-derived below and confirmed.' : 'No official key in the supplied file — answer independently derived.'}${q.keyNote ? ' ' + q.keyNote : ''}</div>`;
+    if (q.src === 'PYQ') h += `<div class="small muted" style="margin-top:4px">${q.key === 'official' ? 'Official answer key (green tick in the supplied paper) — independently re-derived below and confirmed.' : q.key === 'disputed' ? '<b>⚠ Official answer key (green tick in the supplied paper) — our own derivation does not agree with it. Practice is graded by the official key; read the solution.</b>' : 'No official key in the supplied file — answer independently derived.'}${q.keyNote ? ' ' + q.keyNote : ''}</div>`;
     h += `<h5>Step-by-step solution</h5>${q.sol}`;
   }
   if (q.why && q.why.length) h += `<h5>Why each option is right or wrong</h5><ul class="why">${q.why.map((w, i) => w ? `<li><b>${L(i)}.</b> ${w}</li>` : '').join('')}</ul>`;

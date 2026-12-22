@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm');
 // Usage: node scripts/check.js   — exits 1 if any error is found.
 const D=process.argv[2]||path.join(__dirname,'..','src');
 const weeks=fs.readdirSync(D).filter(f=>/^data_w\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)));
-const src=['helpers.js','data_core.js',...weeks,'data_pyq.js',...(fs.existsSync(path.join(D,'data_pyq2.js'))?['data_pyq2.js']:[]),'data_extra.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n');
+const src=['helpers.js','data_core.js',...weeks,'data_pyq.js','data_pyq2.js','data_pyq3.js','data_extra.js'].map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n');
 const ctx={console};vm.createContext(ctx);
 vm.runInContext(src+'\n;this.CONCEPTS=CONCEPTS;this.QUESTIONS=QUESTIONS;this.WEEKS=WEEKS;this.GLOSSARY=GLOSSARY;this.FORMULAS=FORMULAS;this.FLASHCARDS=FLASHCARDS;',ctx);
 const {CONCEPTS,QUESTIONS,WEEKS,GLOSSARY,FORMULAS,FLASHCARDS}=ctx;
